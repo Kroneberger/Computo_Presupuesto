@@ -55,6 +55,7 @@ body {
     color: #d5dde3;
 }
 
+
 /* CONTENIDO */
 
 .panel {
@@ -82,6 +83,19 @@ body {
     margin: 0;
     color: #687580;
     font-size: 0.9rem;
+    white-space: pre-line;
+}
+
+p a {
+    color: #444;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color .2s ease, 
+                font-size .2s ease;
+}
+
+p a:hover {
+    color: #111;
 }
 
 #cantidad-materiales {
@@ -174,19 +188,17 @@ body {
     font-size: 0.88rem;
 }
 
+/* CELDAS */
+.celda-centrada{
+    text-align: center;
+}
+
 .tabla-materiales th,
 .tabla-materiales td {
     padding: 13px 15px;
-    text-align: left;
     border-bottom: 1px solid #e9edef;
 }
 
-.tabla-materiales th {
-    background-color: var(--fondo-encabezados);
-    color: #66737d;
-    font-size: 0.78rem;
-    font-weight: 600;
-}
 
 .tabla-materiales tbody tr:last-child td {
     border-bottom: none;
@@ -233,14 +245,12 @@ table tbody tr:hover {
     border-collapse: collapse;
     font-size: 0.88rem;
 }
-
-/* ENCABEZADOS */
-.tabla-subitems th {
+/*ENCABEZADOS*/
+.tabla th {
     padding: 15px;
-    text-align: left;
+    text-align: center;
     background: var(--fondo-encabezados);
-    color: #66737d;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -290,28 +300,11 @@ table tbody tr:hover {
     color: #806b52;
 }
 
-/* FILAS */
-.tabla-subitems tbody tr:nth-child(odd) {
-    background: #f5f8fe;
-}
-
-.tabla-subitems tbody tr:nth-child(even) {
-    background: white;
-}
-
-.tabla-subitems tbody tr:hover {
-    background: #e8eff8;
-}
-
 /* MENSAJE SIN RESULTADOS */
 .tabla-subitems td[colspan] {
     text-align: center;
     padding: 30px;
     color: #78838c;
-}
-
-.agrupacion-subitems {
-    margin-bottom: 15px;
 }
 
 
@@ -327,6 +320,7 @@ table tbody tr:hover {
     }
     .tabla {
         min-width: 1150px;
+        overflow-x: auto;
     }
 
     .tabla-mano-obra {
@@ -337,19 +331,27 @@ table tbody tr:hover {
         min-width: 500px;
     }
 
-    .agrupacion, .fila-grupo-subitems {
+    .agrupacion{
         overflow-x: auto;
     }
     .agrupacion summary{
         min-width: 1150px;
+        overflow-x: hidden;
     }
 
+    .cantidad-agrupacion {
+        overflow-x: hidden;
+    }
     .agrupacion-mano-obra summary{
         min-width: 625px;
     }
 
     .agrupacion-equipos summary{
         min-width: 500px;
+    }
+
+    .agrupacion-subitems summary{
+        min-width: 650px;
     }
 
     .panel-subitems {

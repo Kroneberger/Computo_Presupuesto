@@ -88,6 +88,8 @@ function cargarIdentificacion() {
         subitem.unidad;
     document.getElementById("descripcion").textContent =
         subitem.descripcion;
+    document.getElementById("codigo").textContent =
+        subitem.codigo;
     // Mostrar estado del subítem
     estadoSubItem.textContent =
         subitem.estado.toUpperCase();
@@ -106,6 +108,7 @@ const campos = {
     id: document.getElementById("id"),
     descripcion: document.getElementById("descripcion"),
     unidad: document.getElementById("unidad"),
+    codigo: document.getElementById("codigo"),
     item: document.getElementById("item"),
     descripcionAmpliada: document.getElementById("descripcion-ampliada"),
     observaciones: document.getElementById("observaciones")
@@ -442,6 +445,7 @@ function cargarFicha() {
     campos.id.textContent = subitemActual.id;
     campos.descripcion.textContent = subitemActual.descripcion;
     campos.unidad.textContent = subitemActual.unidad;
+    campos.codigo.textContent = subitemActual.codigo;
     // Información complementaria
     campos.descripcionAmpliada.textContent = subitemActual.descripcionAmpliada || "Sin descripción ampliada.";
     campos.observaciones.textContent = subitemActual.observaciones || "Sin observaciones.";

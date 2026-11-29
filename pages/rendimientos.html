@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de equipos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/subitem.css">
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/paginas.css">
+    <link rel="stylesheet" href="../CSS/rendimientos.css">
+</head>
+<body>
+    <header class="encabezado encabezado-materiales">
+        <div class="contenedor contenedor-equipos">
+            <a href="../index.html" class="back-link">
+                ← Volver al inicio
+            </a>
+            <h1>Biblioteca de equipos y herramientas</h1>
+            <p>
+                Consulta de equipos y herramientas, unidades de utilización, costos y estimaciones.
+            </p>
+        </div>
+    </header>
+    <main class="contenedor contenedor-pagina">
+    <section class="encabezado-pagina">
+        <div class="titulo-pagina">
+            <h1>Rendimientos</h1>
+            <p>
+                Biblioteca de rendimientos de mano de obra para actividades de construcción.
+            </p>
+        </div>
+    </section>
+    <!-- Buscador -->
+    <section class="buscador seccion-buscador">
+        <input type="text" id="buscador-rendimientos" placeholder="Buscar por ID, nombre, categoría u obrero...">
+    </section>
+    <!-- Listado -->
+    <section class="seccion-rendimientos">
+        <div class="encabezado-listado">
+            <h2>Rendimientos registrados</h2>
+            <span id="contador-rendimientos"></span>
+        </div>
+        <div id="lista-rendimientos" class="lista-rendimientos">
+            <!-- Las tarjetas se generan mediante JavaScript -->
+        </div>
+    </section>
+</main>
+    <script type="module" src="../javascript/rendimientos.js"></script>
+</body>
+</html>

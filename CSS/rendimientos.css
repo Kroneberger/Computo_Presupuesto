@@ -1,0 +1,246 @@
+/* ==========================================
+   PÁGINA DE RENDIMIENTOS
+========================================== */
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor-pagina {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+.encabezado-pagina {
+    margin-bottom: 30px;
+}
+
+.titulo-pagina h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.titulo-pagina p {
+    margin: 0;
+    color: #777;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+.seccion-buscador {
+    margin-bottom: 30px;
+}
+
+#buscador-rendimientos {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#buscador-rendimientos:focus {
+    border-color: #5684b5;
+    box-shadow: 0 0 0 3px rgba(86, 132, 181, 0.12);
+}
+
+/* ==========================================
+   ENCABEZADO DEL LISTADO
+========================================== */
+.encabezado-listado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.encabezado-listado h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+#contador-rendimientos {
+    color: #777;
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   LISTADO DE RENDIMIENTOS
+========================================== */
+.lista-rendimientos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* ==========================================
+   TARJETAS
+========================================== */
+.tarjeta-rendimiento {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-rendimiento:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
+}
+
+/* ENCABEZADO DE TARJETA */
+.tarjeta-rendimiento-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.id-rendimiento {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5684b5;
+    background-color: #edf3f9;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.tipo-obrero {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #666;
+    background-color: #f1f1f1;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+/* CONTENIDO */
+.tarjeta-rendimiento-contenido {
+    margin-bottom: 20px;
+}
+
+.tarjeta-rendimiento-contenido h3 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.tarjeta-rendimiento-contenido p {
+    margin: 0 0 12px;
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.categoria-rendimiento {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: #5684b5;
+    background-color: #edf3f9;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+/* ==========================================
+   DATOS DEL RENDIMIENTO
+========================================== */
+.tarjeta-rendimiento-datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin-top: auto;
+}
+
+.dato-rendimiento {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dato-rendimiento span {
+    color: #888;
+    font-size: 0.78rem;
+}
+
+.dato-rendimiento strong {
+    font-size: 0.9rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+/* ==========================================
+   PIE DE TARJETA
+========================================== */
+.tarjeta-rendimiento-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+.enlace-fuente {
+    color: #5684b5;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.enlace-fuente:hover {
+    color: #315f8e;
+    text-decoration: underline;
+}
+/* ==========================================
+   MENSAJE SIN RESULTADOS
+========================================== */
+.mensaje-vacio {
+    grid-column: 1 / -1;
+    padding: 35px 15px;
+    text-align: center;
+    color: #888;
+    background-color: #fafafa;
+    border: 1px dashed #ddd;
+    border-radius: 8px;
+}
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 768px) {
+    .contenedor-pagina {
+        padding: 20px;
+    }
+    .lista-rendimientos {
+        grid-template-columns: 1fr;
+    }
+    .encabezado-listado {
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+@media (max-width: 480px) {
+    .contenedor-pagina {
+        padding: 15px;
+    }
+    .tarjeta-rendimiento {
+        padding: 16px;
+    }
+    .tarjeta-rendimiento-datos {
+        gap: 6px;
+    }
+    .dato-rendimiento strong {
+        font-size: 0.8rem;
+    }
+}

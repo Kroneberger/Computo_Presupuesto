@@ -7,6 +7,13 @@ const buscador = document.getElementById("buscar-mano-obra");
 const cantidadManoObra = document.getElementById(
     "cantidad-mano-obra"
 );
+
+// Formato de precios argentinos
+const formatoPrecio = new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 2
+});
 // Agrupa la mano de obra según su categoría
 function agruparManoObra(lista) {
     const agrupaciones = {};
@@ -44,11 +51,14 @@ function crearTabla(lista) {
             recurso.id,
             recurso.nombre,
             recurso.unidad,
-            recurso.salario
+            `${formatoPrecio.format(recurso.salario)}`
         ];
         datos.forEach(dato => {
             const celda = document.createElement("td");
             celda.textContent = dato ?? "—";
+            if (celda.textContent.length < 4) {
+                celda.classList.add("celda-centrada");
+            }
             fila.appendChild(celda);
         });
         cuerpo.appendChild(fila);

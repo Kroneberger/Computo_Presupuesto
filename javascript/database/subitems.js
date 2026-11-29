@@ -179,7 +179,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001", "FUE-002"],
+        fuentesCalculo: ["FUE-06.12"],
         estado: "borrador"
     },
     {
@@ -205,7 +205,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001", "FUE-002"],
+        fuentesCalculo: ["FUE-06.12"],
         estado: "borrador"
     },
     {
@@ -231,7 +231,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001", "FUE-002"],
+        fuentesCalculo: ["FUE-06.12"],
         estado: "borrador"
     },
     {
@@ -257,7 +257,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001", "FUE-002"],
+        fuentesCalculo: ["FUE-06.12"],
         estado: "borrador"
     },
     {
@@ -283,7 +283,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001", "FUE-002"],
+        fuentesCalculo: ["FUE-06.12"],
         estado: "borrador"
     },
     {
@@ -309,7 +309,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001", "FUE-002"],
+        fuentesCalculo: ["FUE-06.12"],
         estado: "borrador"
     },
     {
@@ -335,7 +335,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001", "FUE-002"],
+        fuentesCalculo: ["FUE-06.12"],
         estado: "borrador"
     },
     {
@@ -361,7 +361,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001", "FUE-002"],
+        fuentesCalculo: ["FUE-06.12"],
         estado: "borrador"
     },
     //4 - Mamposteria
@@ -373,9 +373,9 @@ export const subitemsIniciales = [
         itemId: "IT-04",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
-            {insumoId: "MAT-003", cantidad: 5},
-            {insumoId: "MAT-005", cantidad: 15.5},
+            {insumoId: "MAT-001", cantidad: 510 * 0.036},
+            {insumoId: "MAT-003", cantidad: 1.080 * 0.036},
+            {insumoId: "MAT-002", cantidad: 60},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -387,8 +387,8 @@ export const subitemsIniciales = [
         ],
 
         descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        observaciones: "Se utiliza mortero 1:4 (ver tabla).",
+        fuentesCalculo: ["FUE-6.6", "FUE-3.2"],
         estado: "borrador"
     },
     {
@@ -399,9 +399,10 @@ export const subitemsIniciales = [
         itemId: "IT-04",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
-            {insumoId: "MAT-003", cantidad: 5},
-            {insumoId: "MAT-005", cantidad: 15.5},
+            {insumoId: "MAT-001", cantidad: 1.76 / 2},
+            {insumoId: "MAT-003", cantidad: 0.01006 / 2},
+            {insumoId: "MAT-004", cantidad: 1.53 / 2},
+            {insumoId: "MAT-007", cantidad: 15.5},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -413,8 +414,8 @@ export const subitemsIniciales = [
         ],
 
         descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        observaciones: "Mortero 1/2:1:4",
+        fuentesCalculo: ["FUE-06.6"],
         estado: "borrador"
     },
     {
@@ -425,9 +426,10 @@ export const subitemsIniciales = [
         itemId: "IT-04",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
-            {insumoId: "MAT-003", cantidad: 5},
-            {insumoId: "MAT-005", cantidad: 15.5},
+            {insumoId: "MAT-001", cantidad: 1.76 * (2/3)},
+            {insumoId: "MAT-003", cantidad: 0.01006 * (2/3)},
+            {insumoId: "MAT-004", cantidad: 1.53 * (2/3)},
+            {insumoId: "MAT-006", cantidad: 15.5},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -439,8 +441,8 @@ export const subitemsIniciales = [
         ],
 
         descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        observaciones: "Mortero 1/2:1:4",
+        fuentesCalculo: ["FUE-06.6"],
         estado: "borrador"
     },
     {
@@ -451,8 +453,9 @@ export const subitemsIniciales = [
         itemId: "IT-04",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
-            {insumoId: "MAT-003", cantidad: 5},
+            {insumoId: "MAT-001", cantidad: 1.76},
+            {insumoId: "MAT-003", cantidad: 0.01006},
+            {insumoId: "MAT-004", cantidad: 1.53},
             {insumoId: "MAT-005", cantidad: 15.5},
         ],
         manoObra: [
@@ -465,8 +468,8 @@ export const subitemsIniciales = [
         ],
 
         descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        observaciones: "Mortero 1/2:1:4",
+        fuentesCalculo: ["FUE-06.6"],
         estado: "borrador"
     },
     //TABIQUERIA
@@ -612,20 +615,20 @@ export const subitemsIniciales = [
         itemId: "IT-07",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
-            {insumoId: "MAT-003", cantidad: 1.5},
-            {insumoId: "MAT-004", cantidad: 1.5},
+            {insumoId: "MAT-001", cantidad: 1.70},
+            {insumoId: "MAT-003", cantidad: 0.025},
+            {insumoId: "MAT-004", cantidad: 3.10},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-003",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: 0.45},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
         ],
-        descripcionAmpliada: "",
+        descripcionAmpliada: "Revoque interior completo, incluye engrasado y revoque fino en el computo",
         observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        fuentesCalculo: ["FUE-21.3"],
         estado: "borrador"
     },
     {
@@ -636,20 +639,21 @@ export const subitemsIniciales = [
         itemId: "IT-07",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
-            {insumoId: "MAT-003", cantidad: 1.5},
-            {insumoId: "MAT-004", cantidad: 1.5},
+            {insumoId: "MAT-001", cantidad: 4.40},
+            {insumoId: "MAT-003", cantidad: 0.031},
+            {insumoId: "MAT-004", cantidad: 3.1},
+            {insumoId: "MAT-030", cantidad: 0.130},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-003",rendimiento: 1.55},
+            {insumoId: "MO-004",rendimiento: 0.80},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
         ],
-        descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        descripcionAmpliada: "Revoque exterior completo a la cal, incluye capa vertical de concreto, engrasado y fino.",
+        observaciones: "En el computo se reemplaza el polvo de ladrillo por arena",
+        fuentesCalculo: ["FUE-21.3"],
         estado: "borrador"
     },
     {

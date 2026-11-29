@@ -11,6 +11,8 @@
     --gris-texto: #627080;
     --gris-borde: #DCE2E8;
     --blanco: #FFFFFF;
+    --gris-nav-1: #333;
+    --gris-nav-2: #3a3a3f;
 }
 
 /*Codigo de copilot*/
@@ -72,7 +74,9 @@ body {
         );
     color: var(--blanco);
     box-shadow: var(--shadow-header);
+    transition: all .3s ease;
 }
+
 
 .logo {
     display: flex;
@@ -82,7 +86,14 @@ body {
     color: var(--blanco);
 }
 
-.logo img {
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    color: var(--blanco);
+}
+.header-top img {
     width: 64px;
     height: 64px;
     object-fit: contain;
@@ -623,15 +634,11 @@ NAVEGACIÓN PRINCIPAL
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    border-radius: 25px;
+    border-radius: 30px;
     min-height: 10px;
-    padding: 10px 10px;
-    background: linear-gradient(
-        110deg,
-        #172b3d 0%,
-        #243f55 55%,
-        #294b62 100%
-    );
+    padding: 5px 15px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.30);
     color: #ffffff;
     box-shadow: 0 3px 12px rgba(20, 35, 50, 0.16);
     position: relative;
@@ -671,8 +678,8 @@ NAVEGACIÓN PRINCIPAL
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    padding: 5px 5px;
+    gap: 5px;
+    padding: 5px;
     color: #e8eef3;
     text-decoration: none;
     font-family: inherit;
@@ -737,7 +744,6 @@ NAVEGACIÓN PRINCIPAL
 ========================================== */
 .submenu-navegacion {
     display: none;
-
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
@@ -765,7 +771,7 @@ NAVEGACIÓN PRINCIPAL
 .submenu-navegacion .nav-link {
     justify-content: flex-start;
     width: 100%;
-    padding: 11px 13px;
+    padding: 10px 15px;
     color: #34495b;
     font-size: 14px;
     font-weight: 500;
@@ -802,28 +808,44 @@ NAVEGACIÓN PRINCIPAL
    RESPONSIVE
 ========================================== */
 
+.header-top{
+    grid-area: header-titulo;
+}
+.navegacion-principal{
+    grid-area: header-menu;
+}
+
 @media (max-width: 768px) {
 
+
+    .header-top {
+        flex-direction: column;
+    }
     .navegacion-principal {
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
         padding: 8px 10px;
+        width: 75%;
+        border-radius: 12px;
     }
 
     .menu-navegacion {
         width: 100%;
         display: grid;
         gap: 4px;
-        grid-template-columns: repeat(2, 1fr);
     }
 
-    .nav-link {
-        padding: 5px 5px;
+    .nav-grupo {
+        display: flex;
+        flex-direction: column;
     }
 
     .submenu-navegacion {
-        min-width: 180px;
+        min-width: 160px;
+        padding: 5px;
+        top: 0;
+        left: calc(100% + 15px);
     }
 }
 
@@ -834,13 +856,13 @@ NAVEGACIÓN PRINCIPAL
 
 @media (max-width: 768px) {
 
-    body {
-        width: 100%;
-    }
     .header {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:   
+            "header-menu header-titulo";
         gap: 20px;
-        padding: 20px;
+        padding: 10px;
     }
 
     .nav {
@@ -859,7 +881,7 @@ NAVEGACIÓN PRINCIPAL
 
     /* Logo más compacto */
     .logo-title {
-        font-size: 1rem;
+        font-size: 1.5rem;
     }
 
     .logo-subtitle {
@@ -876,7 +898,7 @@ NAVEGACIÓN PRINCIPAL
     }
 
     .nav-link {
-        padding: 8px 10px;
+        padding: 6px 8px;
         font-size: 0.85rem;
     }
 

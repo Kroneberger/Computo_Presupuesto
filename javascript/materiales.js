@@ -83,6 +83,9 @@ function crearTabla(lista) {
             if (indice === 4 && (material.precio === null || material.precio === undefined)) {
                 celda.classList.add("precio-pendiente");
             }
+            if (celda.textContent.length < 9) {
+                celda.classList.add("celda-centrada");
+            }
             fila.appendChild(celda);
         });
         cuerpo.appendChild(fila);

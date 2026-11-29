@@ -166,10 +166,16 @@ body {
     margin-bottom: 22px;
     color: #172b46;
 }
+
+
+
 .form-grid,
 .selector-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:    
+        "id codigo unidad"
+        "descripcion descripcion descripcion";
     gap: 18px;
 }
 
@@ -250,19 +256,6 @@ th {
 }
 #mensaje {
     margin-top: 15px;
-}
-@media (max-width: 650px) {
-    .form-grid,
-    .selector-grid {
-    grid-template-columns: 1fr;
-    }
-    .page-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    }
-    .panel {
-    padding: 18px;
-    }
 }
 
 .dato-fijo {
@@ -373,30 +366,49 @@ th {
 }
 
 /* Código e identificación */
+#id-conteiner{
+    grid-area: id;
+}
 
+#unidad-conteiner{
+    grid-area: unidad;
+}
+
+#descripcion-conteiner{
+    grid-area: descripcion;
+}
+
+#codigo-conteiner{
+    grid-area: codigo;
+}
+
+
+/*Elementos*/
 #id {
-    font-family: monospace;
     font-size: 16px;
     font-weight: 700;
     color: var(--color-primary);
     background: #edf3f9;
     border-color: #d5e1ed;
+    grid-area: id;
 }
-
 /* Unidad */
-
 #unidad {
     font-size: 16px;
     font-weight: 700;
     color: var(--color-primary);
+    grid-area: unidad;
 }
-
+/*Codigo*/
+#codigo {
+    grid-area: codigo";
+}
 /* Descripción */
-
 #descripcion {
     font-size: 16px;
     font-weight: 600;
     line-height: 1.5;
+    grid-area: descripcion;
 }
 
 
@@ -803,4 +815,22 @@ a * {
     }
 }
 
-
+@media (max-width: 750px) {
+    .form-grid,
+    .selector-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "id                     id"
+            "codigo             unidad"
+            "descripcion descripcion";
+    }
+    .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    }
+    .panel {
+    padding: 18px;
+    }
+}

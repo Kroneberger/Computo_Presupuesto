@@ -123,6 +123,9 @@ function crearFila(subitem) {
         `estado-${subitem.estado}`
     );
     celdaEstado.appendChild(estado);
+    [celdaCodigo, celdaUnidad, celdaID].forEach(celda => {
+        celda.classList.add("celda-centrada")
+    })
     // AGREGAR CELDAS
     fila.append(
         celdaID,
