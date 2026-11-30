@@ -11,8 +11,11 @@
     --borrador-texto: #504b32;
     --borrador-borde: #d4bdb2;
     --publicado-fondo: #dcfce7;
-    --publicado-texto: #166534;
+    --publicado-texto: #166557;
     --publicado-borde: #bbf7d0;
+    --aceptable-fondo: #ddeffa;
+    --aceptable-texto: #7590aa;
+    --aceptable-borde: #aae0ef;
 }
 
 /*Codigo de Copilot*/
@@ -642,17 +645,23 @@ th {
     letter-spacing: 0.5px;
 }
 
-/* Estado publicado */
-.estado-publicado {
-    background: var(--publicado-fondo);
-    color: var(--publicado-texto);
-    border: 1px solid var(--publicado-borde);
-}
 /* Estado borrador */
 .estado-borrador {
     background: var(--borrador-fondo);
     color: var(--borrador-texto);
     border: 1px solid var(--borrador-borde);
+}
+/* Estado aceptable */
+.estado-aceptable {
+    background: var(--aceptable-fondo);
+    color: var(--aceptable-texto);
+    border: 1px solid var(--aceptable-borde);
+}
+/* Estado publicado */
+.estado-publicado {
+    background: var(--publicado-fondo);
+    color: var(--publicado-texto);
+    border: 1px solid var(--publicado-borde);
 }
 
 strong {

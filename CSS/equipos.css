@@ -1,0 +1,396 @@
+
+/* ==========================================
+   BIBLIOTECA DE EQUIPOS
+========================================== */
+
+.seccion-equipos {
+    width: 100%;
+}
+
+.navegacion-equipos {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.boton-categoria {
+    padding: 12px 18px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #777;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.boton-categoria:hover {
+    color: #345f83;
+}
+
+.boton-categoria.activo {
+    color: #345f83;
+    border-bottom-color: #345f83;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.herramientas-listado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.herramientas-listado input {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.herramientas-listado input:focus {
+    border-color: #527da8;
+}
+
+#contador-equipos {
+    color: #888;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   TARJETAS
+========================================== */
+
+.lista-equipos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(280px, 1fr)
+    );
+    gap: 20px;
+}
+
+.tarjeta-equipo {
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.tarjeta-equipo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+.tarjeta-equipo-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f5f7f9;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.equipo-id {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #456d91;
+}
+
+.equipo-unidad {
+    padding: 4px 9px;
+    background: #e8edf2;
+    color: #555;
+    border-radius: 5px;
+    font-size: 0.8rem;
+}
+
+.tarjeta-equipo-contenido {
+    padding: 18px;
+}
+
+.tarjeta-equipo-contenido h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: #292929;
+}
+
+.tarjeta-equipo-contenido p {
+    min-height: 40px;
+    margin: 0;
+    color: #777;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   COSTO HORARIO
+========================================== */
+
+.equipo-costo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 20px 0;
+    padding: 13px;
+    background: #f5f7f9;
+    border-radius: 7px;
+}
+
+.equipo-costo small {
+    color: #888;
+    font-size: 0.78rem;
+}
+
+.equipo-costo strong {
+    color: #345f83;
+    font-size: 1.25rem;
+}
+
+
+/* ==========================================
+   BOTONES
+========================================== */
+
+.boton-ver-ficha {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    background: #456d91;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.boton-ver-ficha:hover {
+    background: #345776;
+}
+
+.boton-volver-equipos {
+    margin: 10px 0 25px;
+    padding: 9px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    color: #456d91;
+    cursor: pointer;
+}
+
+.boton-volver-equipos:hover {
+    background: #f5f7f9;
+}
+
+
+/* ==========================================
+   FICHA TÉCNICA
+========================================== */
+
+.seccion-ficha-equipo {
+    width: 100%;
+}
+
+.ficha-equipo-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #f5f7f9;
+    border: 1px solid #e3e7eb;
+    border-radius: 10px;
+}
+
+.ficha-equipo-id {
+    color: #527da8;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.ficha-equipo-encabezado h2 {
+    margin: 8px 0;
+    color: #292929;
+}
+
+.ficha-equipo-encabezado p {
+    margin: 0;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.ficha-equipo-total {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+    text-align: right;
+}
+
+.ficha-equipo-total small {
+    color: #777;
+    font-size: 0.75rem;
+}
+
+.ficha-equipo-total strong {
+    color: #345f83;
+    font-size: 1.5rem;
+}
+
+
+/* ==========================================
+   BLOQUES DE INFORMACIÓN
+========================================== */
+
+.bloque-ficha-equipo {
+    margin-bottom: 25px;
+}
+
+.bloque-ficha-equipo h3 {
+    margin: 0 0 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+    font-size: 1rem;
+}
+
+.tabla-ficha-equipo {
+    display: flex;
+    flex-direction: column;
+}
+
+.fila-ficha-equipo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.fila-ficha-equipo span {
+    color: #666;
+}
+
+.fila-ficha-equipo strong {
+    color: #333;
+    text-align: right;
+}
+
+
+/* ==========================================
+   RESULTADO FINAL
+========================================== */
+
+.resultado-ficha-equipo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 22px;
+    margin: 30px 0;
+    background: #f0f4f7;
+    border: 1px solid #dce5ec;
+    border-radius: 9px;
+}
+
+.resultado-ficha-equipo span {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.resultado-ficha-equipo strong {
+    color: #345f83;
+    font-size: 1.8rem;
+}
+
+.resultado-ficha-equipo small {
+    color: #888;
+}
+
+
+/* ==========================================
+   FUENTES Y ESTADOS
+========================================== */
+
+.enlace-fuente-equipo {
+    display: inline-block;
+    margin-top: 15px;
+    color: #456d91;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.enlace-fuente-equipo:hover {
+    text-decoration: underline;
+}
+
+.fuente-equipo-vacia {
+    display: inline-block;
+    margin-top: 15px;
+    color: #999;
+    font-size: 0.82rem;
+}
+
+.equipos-sin-resultados {
+    grid-column: 1 / -1;
+    padding: 40px;
+    background: #f7f7f7;
+    border-radius: 8px;
+    color: #888;
+    text-align: center;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+    .herramientas-listado {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .herramientas-listado input {
+        max-width: none;
+    }
+
+    .ficha-equipo-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ficha-equipo-total {
+        text-align: left;
+    }
+
+    .navegacion-equipos {
+        gap: 3px;
+    }
+
+    .boton-categoria {
+        padding: 10px;
+        font-size: 0.83rem;
+    }
+
+}

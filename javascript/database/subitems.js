@@ -11,7 +11,7 @@ export const subitemsIniciales = [
 
         materiales: null,
         manoObra: [
-            {insumoId: "MO-002",rendimiento: 0.80}
+            {insumoId: "MO-004",rendimiento: 0.80}
         ],
         equipos: [
             {insumoId: "EQ-003", cantidad: 0.70}
@@ -22,49 +22,6 @@ export const subitemsIniciales = [
         fuentesCalculo: ["FUE-001"],
         estado: "borrador"
     },
-    {
-        id: "SUB-002",
-        codigo: "1.1.2",
-        descripcion: "Desmalezamiento",
-        unidad: "m²",
-        itemId: "IT-01.1",
-
-        materiales: null,
-        manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80}
-        ],
-        equipos: [
-            {insumoId: "EQ-003", cantidad: 0.70},
-            {insumoId: "EQ-005", cantidad: 0.40}
-        ],
-
-        descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
-        estado: "borrador"
-    },
-    {
-        id: "SUB-003",
-        codigo: "1.1.3",
-        descripcion: "Retiro de escombros",
-        unidad: "m³",
-        itemId: "IT-01.1",
-
-        materiales: null,
-        manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80}
-        ],
-        equipos: [
-            {insumoId: "EQ-003", cantidad: 0.70},
-            {insumoId: "EQ-005", cantidad: 0.40}
-        ],
-
-        descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
-        estado: "borrador"
-    },
-
     // 1.2 - Replanteo
     {
         id: "SUB-004",
@@ -75,7 +32,7 @@ export const subitemsIniciales = [
 
         materiales: [],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80}
+            {insumoId: "MO-004",rendimiento: 0.80}
         ],
         equipos: [
             {insumoId: "EQ-003", cantidad: 0.70},
@@ -96,7 +53,7 @@ export const subitemsIniciales = [
 
         materiales: null,
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80}
+            {insumoId: "MO-004",rendimiento: 0.80}
         ],
         equipos: [
             {insumoId: "EQ-003", cantidad: 0.70},
@@ -113,23 +70,146 @@ export const subitemsIniciales = [
         id: "SUB-006",
         codigo: "2.1.1",
         descripcion: "Relleno y nivelacion",
+        unidad: "m²",
         itemId: "IT-02.1",
 
         materiales: null,
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80}
+            {insumoId: "MO-004",rendimiento: 0.80}
         ],
         equipos: [
-            {insumoId: "EQ-003", cantidad: 0.70},
-            {insumoId: "EQ-005", cantidad: 0.40}
+        {insumoId: "EQ-001",cantidad: 0.25},
         ],
-
         descripcionAmpliada: "",
         observaciones: "",
         fuentesCalculo: ["FUE-001"],
         estado: "borrador"
     },
+    {
+        id: "SUB-068",
+        codigo: "2.1.3",
+        descripcion: "Relleno, nivelación y compactación en forma manual",
+        unidad: "m³",
+        itemId: "IT-02.1",
 
+        materiales: null,
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: 0.80}
+        ],
+        equipos: [
+        {insumoId: "EQ-001",cantidad: 0.25},
+        ],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-001"],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-069",
+        codigo: "2.1.3",
+        descripcion: "Relleno y nivelación c/ tierra en forma mecánica",
+        unidad: "m³",
+        itemId: "IT-02.1",
+
+        materiales: null,
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: 0.80}
+        ],
+        equipos: [
+        {insumoId: "HER-001",cantidad: 0.10},
+        {insumoId: "EQ-001",cantidad: 0.25},
+        {insumoId: "MAQ-001",cantidad: 0.05}
+        ],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-001"],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-070",
+        codigo: "2.2.1",
+        descripcion: "Excavación manual",
+        unidad: "m³",
+        itemId: "IT-02.2",
+
+        materiales: null,
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: 0.80}
+        ],
+        equipos: [
+        {insumoId: "HER-001",cantidad: 0.10},
+        {insumoId: "EQ-001",cantidad: 0.25},
+        {insumoId: "MAQ-001",cantidad: 0.05}
+        ],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-001"],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-071",
+        codigo: "2.2.2",
+        descripcion: "Excavación mecanica",
+        unidad: "m³",
+        itemId: "IT-02.2",
+
+        materiales: null,
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: 0.80}
+        ],
+        equipos: [
+        {insumoId: "HER-001",cantidad: 0.10},
+        {insumoId: "EQ-001",cantidad: 0.25},
+        {insumoId: "MAQ-001",cantidad: 0.05}
+        ],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-001"],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-071",
+        codigo: "2.3.1",
+        descripcion: "Desmonte manual y retiro",
+        unidad: "m³",
+        itemId: "IT-02.3",
+
+        materiales: null,
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: 0.80}
+        ],
+        equipos: [
+        {insumoId: "HER-001",cantidad: 0.10},
+        {insumoId: "EQ-001",cantidad: 0.25},
+        {insumoId: "MAQ-001",cantidad: 0.05}
+        ],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-001"],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-072",
+        codigo: "2.3.2",
+        descripcion: "Desmonte mecanico y retiro",
+        unidad: "m³",
+        itemId: "IT-02.3",
+
+        materiales: null,
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: 0.80}
+        ],
+        equipos: [
+        {insumoId: "HER-001",cantidad: 0.10},
+        {insumoId: "EQ-001",cantidad: 0.25},
+        {insumoId: "MAQ-001",cantidad: 0.05}
+        ],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-001"],
+        estado: "borrador"
+    },
+    
     // 3-Estructura
     {
         id: "SUB-007",
@@ -167,10 +247,14 @@ export const subitemsIniciales = [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
             {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-011", cantidad: 1},
+            {insumoId: "MAT-038", cantidad: 1},
+            {insumoId: "MAT-040", cantidad: 1},
+            {insumoId: "MAT-047", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: 1.2},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: 1.2},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -179,7 +263,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-06.12"],
+        fuentesCalculo: ["FUE-06.12", "FUE-07.20"],
         estado: "borrador"
     },
     {
@@ -193,10 +277,13 @@ export const subitemsIniciales = [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
             {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-011", cantidad: 1},
+            {insumoId: "MAT-038", cantidad: 1},
+            {insumoId: "MAT-040", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: 1.2},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: 1.2},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -205,7 +292,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-06.12"],
+        fuentesCalculo: ["FUE-06.12", "FUE-07.20"],
         estado: "borrador"
     },
     {
@@ -219,10 +306,14 @@ export const subitemsIniciales = [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
             {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-011", cantidad: 1},
+            {insumoId: "MAT-038", cantidad: 1},
+            {insumoId: "MAT-040", cantidad: 1},
+            {insumoId: "MAT-047", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: 1.2},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: 1.2},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -231,7 +322,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-06.12"],
+        fuentesCalculo: ["FUE-06.12", "FUE-07.20"],
         estado: "borrador"
     },
     {
@@ -257,7 +348,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-06.12"],
+        fuentesCalculo: ["FUE-06.12", "FUE-07.20"],
         estado: "borrador"
     },
     {
@@ -271,10 +362,17 @@ export const subitemsIniciales = [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
             {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-011", cantidad: 1},
+            {insumoId: "MAT-038", cantidad: 1},
+            {insumoId: "MAT-040", cantidad: 1},
+            {insumoId: "MAT-045", cantidad: 1},
+            {insumoId: "MAT-046", cantidad: 1},
+            {insumoId: "MAT-048", cantidad: 1},
+            {insumoId: "MAT-049", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: 1.2},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: 1.2},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -283,7 +381,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-06.12"],
+        fuentesCalculo: ["FUE-06.12", "FUE-07.20"],
         estado: "borrador"
     },
     {
@@ -297,10 +395,15 @@ export const subitemsIniciales = [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
             {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-011", cantidad: 1},
+            {insumoId: "MAT-038", cantidad: 1},
+            {insumoId: "MAT-040", cantidad: 1},
+            {insumoId: "MAT-046", cantidad: 1},
+            {insumoId: "MAT-047", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: 1.2},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: 1.2},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -309,7 +412,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-06.12"],
+        fuentesCalculo: ["FUE-06.12", "FUE-07.20"],
         estado: "borrador"
     },
     {
@@ -323,6 +426,10 @@ export const subitemsIniciales = [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
             {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-011", cantidad: 1},
+            {insumoId: "MAT-038", cantidad: 1},
+            {insumoId: "MAT-040", cantidad: 1},
+            {insumoId: "MAT-047", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -335,7 +442,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-06.12"],
+        fuentesCalculo: ["FUE-06.12", "FUE-07.20"],
         estado: "borrador"
     },
     {
@@ -361,7 +468,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-06.12"],
+        fuentesCalculo: ["FUE-06.12", "FUE-07.20"],
         estado: "borrador"
     },
     //4 - Mamposteria
@@ -378,8 +485,8 @@ export const subitemsIniciales = [
             {insumoId: "MAT-002", cantidad: 60},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: 0.8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -389,7 +496,7 @@ export const subitemsIniciales = [
         descripcionAmpliada: "",
         observaciones: "Se utiliza mortero 1:4 (ver tabla).",
         fuentesCalculo: ["FUE-6.6", "FUE-3.2"],
-        estado: "borrador"
+        estado: "aceptable"
     },
     {
         id: "SUB-017",
@@ -416,7 +523,7 @@ export const subitemsIniciales = [
         descripcionAmpliada: "",
         observaciones: "Mortero 1/2:1:4",
         fuentesCalculo: ["FUE-06.6"],
-        estado: "borrador"
+        estado: "aceptable"
     },
     {
         id: "SUB-018",
@@ -443,7 +550,7 @@ export const subitemsIniciales = [
         descripcionAmpliada: "",
         observaciones: "Mortero 1/2:1:4",
         fuentesCalculo: ["FUE-06.6"],
-        estado: "borrador"
+        estado: "aceptable"
     },
     {
         id: "SUB-019",
@@ -470,7 +577,7 @@ export const subitemsIniciales = [
         descripcionAmpliada: "",
         observaciones: "Mortero 1/2:1:4",
         fuentesCalculo: ["FUE-06.6"],
-        estado: "borrador"
+        estado: "aceptable"
     },
     //TABIQUERIA
     {
@@ -481,11 +588,12 @@ export const subitemsIniciales = [
         itemId: "IT-05",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
+            {insumoId: "MAT-031", cantidad: 1},
+            {insumoId: "MAT-033", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -499,67 +607,79 @@ export const subitemsIniciales = [
     {
         id: "SUB-021",
         codigo: "6.1",
-        descripcion: "Cajón hidrófugo para muro de 0,30 (incluye 2 hiladas de ladrillo común)",
+        descripcion: "Cajón hidrófugo para muro de 0,30",
         unidad: "ml",
         itemId: "IT-06",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
+            {insumoId: "MAT-001", cantidad: 1},
+            {insumoId: "MAT-002", cantidad: 1},
+            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-030", cantidad: 1},
+            {insumoId: "MAT-062", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
         ],
         descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        observaciones: "Incluye dos hiladas de ladrillo comun",
+        fuentesCalculo: ["FUE-03.17"],
         estado: "borrador"
     },
     {
         id: "SUB-022",
         codigo: "6.2",
-        descripcion: "Cajón hidrófugo para muro de 0,20 (incluye 2 hiladas de ladrillo común)",
+        descripcion: "Cajón hidrófugo para muro de 0,20",
         unidad: "ml",
         itemId: "IT-06",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
+            {insumoId: "MAT-001", cantidad: 1},
+            {insumoId: "MAT-002", cantidad: 1},
+            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-030", cantidad: 1},
+            {insumoId: "MAT-062", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
         ],
         descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        observaciones: "Incluye dos hiladas de ladrillo comun",
+        fuentesCalculo: ["FUE-03.17"],
         estado: "borrador"
     },
     {
         id: "SUB-023",
         codigo: "6.3",
-        descripcion: "Cajón hidrófugo para muro de 0,15 y 0,10 (incluye 2 hiladas de ladrillo común)",
+        descripcion: "Cajón hidrófugo para muro de 0,15 y 0,10",
         unidad: "ml",
         itemId: "IT-06",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
+            {insumoId: "MAT-001", cantidad: 1},
+            {insumoId: "MAT-002", cantidad: 1},
+            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-030", cantidad: 1},
+            {insumoId: "MAT-062", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
         ],
         descripcionAmpliada: "",
-        observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        observaciones: "Incluye dos hiladas de ladrillo comun",
+        fuentesCalculo: ["FUE-03.17"],
         estado: "borrador"
     },
     {
@@ -570,18 +690,21 @@ export const subitemsIniciales = [
         itemId: "IT-06",
 
         materiales: [
-            {insumoId: "MAT-001", cantidad: 1.5},
+            {insumoId: "MAT-001", cantidad: 1},
+            {insumoId: "MAT-002", cantidad: 1},
+            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-030", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
         ],
         descripcionAmpliada: "",
         observaciones: "",
-        fuentesCalculo: ["FUE-001"],
+        fuentesCalculo: ["FUE-03.17"],
         estado: "borrador"
     },
     {
@@ -629,7 +752,7 @@ export const subitemsIniciales = [
         descripcionAmpliada: "Revoque interior completo, incluye engrasado y revoque fino en el computo",
         observaciones: "",
         fuentesCalculo: ["FUE-21.3"],
-        estado: "borrador"
+        estado: "aceptable"
     },
     {
         id: "SUB-027",
@@ -654,7 +777,7 @@ export const subitemsIniciales = [
         descripcionAmpliada: "Revoque exterior completo a la cal, incluye capa vertical de concreto, engrasado y fino.",
         observaciones: "En el computo se reemplaza el polvo de ladrillo por arena",
         fuentesCalculo: ["FUE-21.3"],
-        estado: "borrador"
+        estado: "aceptable"
     },
     {
         id: "SUB-028",
@@ -667,10 +790,11 @@ export const subitemsIniciales = [
             {insumoId: "MAT-001", cantidad: 1.5},
             {insumoId: "MAT-003", cantidad: 1.5},
             {insumoId: "MAT-004", cantidad: 1.5},
+            {insumoId: "MAT-030", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -811,11 +935,11 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
             {insumoId: "MAT-003", cantidad: 1},
-            {insumoId: "MAT-008", cantidad: 1},
+            {insumoId: "MAT-009", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -835,11 +959,11 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
             {insumoId: "MAT-003", cantidad: 1},
-            {insumoId: "MAT-008", cantidad: 1},
+            {insumoId: "MAT-009", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -859,11 +983,11 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
             {insumoId: "MAT-003", cantidad: 1},
-            {insumoId: "MAT-008", cantidad: 1},
+            {insumoId: "MAT-009", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -883,11 +1007,10 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
             {insumoId: "MAT-003", cantidad: 1},
-            {insumoId: "MAT-008", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -907,11 +1030,11 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
             {insumoId: "MAT-003", cantidad: 1},
-            {insumoId: "MAT-008", cantidad: 1},
+            {insumoId: "MAT-009", cantidad: 1},
         ],
         manoObra: [
-            {insumoId: "MO-001",rendimiento: 0.80},
-            {insumoId: "MO-002",rendimiento: .8},
+            {insumoId: "MO-002",rendimiento: 0.80},
+            {insumoId: "MO-004",rendimiento: .8},
         ],
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
@@ -925,13 +1048,13 @@ export const subitemsIniciales = [
     {
         id: "SUB-039",
         codigo: "9.1",
-        descripcion: "Revestimiento de zulejos 15x15",
+        descripcion: "Revestimiento de azulejos 15x15",
         unidad: "m²",
         itemId: "IT-09",
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -954,7 +1077,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -971,13 +1094,13 @@ export const subitemsIniciales = [
     {
         id: "SUB-041",
         codigo: "9.3",
-        descripcion: "Revestimiento ceramico 40x40",
+        descripcion: "Revestimiento ceramico 33x33",
         unidad: "m²",
         itemId: "IT-09",
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1001,7 +1124,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1024,7 +1147,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1047,7 +1170,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1070,7 +1193,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1093,7 +1216,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1116,7 +1239,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1185,7 +1308,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1208,7 +1331,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1231,7 +1354,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1254,7 +1377,7 @@ export const subitemsIniciales = [
 
         materiales: [
             {insumoId: "MAT-001", cantidad: 1},
-            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-023", cantidad: 1},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1317,7 +1440,36 @@ export const subitemsIniciales = [
     {
         id: "SUB-056",
         codigo: "12.1.1",
-        descripcion: "Chapa aluminizada Cincalum Nº 25 sobre estructura de madera + Mexpol + Machimbre",
+        descripcion: "Cubierta de chapa sinusoidal Cincalum Nº 25 sobre estructura de madera",
+        unidad: "m²",
+        itemId: "IT-12.1",
+
+        materiales: [
+            {insumoId: "MAT-051", cantidad: 1},
+            {insumoId: "MAT-052", cantidad: 1},
+            {insumoId: "MAT-053", cantidad: 4},
+            {insumoId: "MAT-054", cantidad: 1},
+            {insumoId: "MAT-055", cantidad: 1},
+            {insumoId: "MAT-056", cantidad: 1},
+            {insumoId: "MAT-060", cantidad: 1},
+
+        ],
+        manoObra: [
+            {insumoId: "MO-001",rendimiento: 0.80},
+            {insumoId: "MO-002",rendimiento: .8},
+        ],
+        equipos: [
+            {insumoId: "EQ-001", cantidad: 0.70},
+        ],
+        descripcionAmpliada: "Cubierta de chapa sinusoidal Cincalum N25 sobre estructura de madera. Tirantes 3x6 + machimbre.",
+        observaciones: "Cubierta completa. No incluye cenefas ni zingueria.",
+        fuentesCalculo: ["FUE-001"],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-073",
+        codigo: "12.1.2",
+        descripcion: "Cubierta de chapa sinusoidal Cincalum Nº 25 sobre perfiles C120",
         unidad: "m²",
         itemId: "IT-12.1",
 
@@ -1331,8 +1483,8 @@ export const subitemsIniciales = [
         equipos: [
             {insumoId: "EQ-001", cantidad: 0.70},
         ],
-        descripcionAmpliada: "",
-        observaciones: "",
+        descripcionAmpliada: "Cubierta de chapa sinusoidal Cincalum N25 sobre perfiles galvanizados C120. Incluye perfileria, aislante, red plastica, tornillos autoperforantes y chapa sinusoidal Cincalum N25",
+        observaciones: "Cubierta completa. No incluye cenefas ni zingueria.",
         fuentesCalculo: ["FUE-001"],
         estado: "borrador"
     },

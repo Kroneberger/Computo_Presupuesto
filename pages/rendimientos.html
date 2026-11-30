@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="../CSS/rendimientos.css">
 </head>
 <body>
-    <header class="encabezado encabezado-materiales">
-        <div class="contenedor contenedor-equipos">
+    <header class="encabezado encabezado-rendimientos">
+        <div class="contenedor contenedor-rendimientos">
             <a href="../index.html" class="back-link">
                 ← Volver al inicio
             </a>
@@ -25,29 +25,35 @@
         </div>
     </header>
     <main class="contenedor contenedor-pagina">
-    <section class="encabezado-pagina">
-        <div class="titulo-pagina">
-            <h1>Rendimientos</h1>
-            <p>
-                Biblioteca de rendimientos de mano de obra para actividades de construcción.
-            </p>
-        </div>
-    </section>
-    <!-- Buscador -->
-    <section class="buscador seccion-buscador">
-        <input type="text" id="buscador-rendimientos" placeholder="Buscar por ID, nombre, categoría u obrero...">
-    </section>
-    <!-- Listado -->
-    <section class="seccion-rendimientos">
-        <div class="encabezado-listado">
-            <h2>Rendimientos registrados</h2>
-            <span id="contador-rendimientos"></span>
-        </div>
-        <div id="lista-rendimientos" class="lista-rendimientos">
-            <!-- Las tarjetas se generan mediante JavaScript -->
-        </div>
-    </section>
-</main>
+        <header class="encabezado-pagina">
+            <div class="encabezado-pagina-info">
+                <h1>Rendimientos</h1>
+                <p>
+                    Base de datos de rendimientos de mano de obra
+                    por tarea constructiva.
+                </p>
+            </div>
+        </header>
+        <section class="seccion-rendimientos">
+            <div class="herramientas-rendimientos">
+                <div class="buscador-rendimientos">
+                    <input
+                        type="search"
+                        id="buscador-rendimientos"
+                        placeholder="Buscar por ID, tarea o categoría..."
+                    >
+                </div>
+                <div class="informacion-rendimientos">
+                    <span id="contador-rendimientos">
+                        0 rendimientos
+                    </span>
+                </div>
+            </div>
+            <div class="lista-rendimientos" id="lista-rendimientos">
+                <!-- Las tarjetas se generan desde JavaScript -->
+            </div>
+        </section>
+    </main>
     <script type="module" src="../javascript/rendimientos.js"></script>
 </body>
 </html>

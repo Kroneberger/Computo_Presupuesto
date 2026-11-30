@@ -30,6 +30,16 @@ export const rubros = [
                 codigo: "2.1",
                 nombre: "Relleno y excavacion"
             },
+            {
+                id: "IT-02.2",
+                codigo: "2.2",
+                nombre: "Excavacion"
+            },
+            {
+                id: "IT-02.3",
+                codigo: "2.3",
+                nombre: "Desmonte y limpieza"
+            },
         ]
     },
     {

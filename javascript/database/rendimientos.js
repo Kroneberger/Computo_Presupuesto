@@ -1,43 +1,49 @@
-export const rendimientos = [
 
+// javascript/database/rendimientos.js
+
+export const rendimientos = [
     {
-        // Identificación
-        id: "REN-001",
-        nombre: "Ejecución de mampostería",
-        descripcion: "Ejecución de muro de mampostería tradicional.",
-        // Clasificación
-        categoria: "Albañilería",
-        tipoObrero: "Oficial",
-        // Producción
+        id: "REN-04.1",
+        nombre: "Mampostería de ladrillo común",
+        descripcion: "Ejecución de mampostería de elevación con ladrillo común.",
         unidadProduccion: "m²",
-        cantidadProduccion: 1,
-        // Tiempo necesario por unidad producida
-        tiempo: 0.85,
-        unidadTiempo: "h",
-        // Referencias
-        fuenteId: "FUE-001",
-        // Vinculaciones futuras
-        manoObraIds: [],
-        equipoIds: [],
-        subitemIds: [],
-        // Información adicional
-        observaciones: "Rendimiento estimado para mampostería tradicional."
+        manoObra: [
+            {
+                categoria: "Ayudante",
+                cantidad: 1,
+                tiempo: 0.80,
+                unidadTiempo: "h"
+            },
+            {
+                categoria: "Oficial",
+                cantidad: 1,
+                tiempo: 1.20,
+                unidadTiempo: "h"
+            }
+        ],
+        fuenteId: "",
+        observaciones: ""
     },
     {
-        id: "REN-002",
-        nombre: "Ejecución de mampostería",
-        descripcion: "Ejecución de muro de mampostería tradicional.",
-        categoria: "Albañilería",
-        tipoObrero: "Ayudante",
+        id: "REN-04.2",
+        nombre: "Mampostería de ladrillo hueco",
+        descripcion: "Ejecución de mampostería con ladrillos cerámicos huecos.",
         unidadProduccion: "m²",
-        cantidadProduccion: 1,
-        tiempo: 0.65,
-        unidadTiempo: "h",
-        fuenteId: "FUE-001",
-        manoObraIds: [],
-        equipoIds: [],
-        subitemIds: [],
-        observaciones: "Rendimiento estimado para mampostería tradicional."
+        manoObra: [
+            {
+                categoria: "Ayudante",
+                cantidad: 1,
+                tiempo: 0.65,
+                unidadTiempo: "h"
+            },
+            {
+                categoria: "Oficial",
+                cantidad: 1,
+                tiempo: 1.10,
+                unidadTiempo: "h"
+            }
+        ],
+        fuenteId: "",
+        observaciones: ""
     }
-
 ];

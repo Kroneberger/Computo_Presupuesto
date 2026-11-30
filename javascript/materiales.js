@@ -50,7 +50,8 @@ function crearTabla(lista) {
         "Unidad",
         "Unidad comercial",
         "Equivalencia",
-        "Precio",
+        "Precio comercial",
+        "Precio unitario",
         "Tipo",
         "Fuente",
         "Actualización"
@@ -73,6 +74,7 @@ function crearTabla(lista) {
             material.precio !== null && material.precio !== undefined
                 ? formatoPrecio.format(material.precio)
                 : "Pendiente de cargar",
+            formatoPrecio.format(material.precio / material.equivalenciaComercial),
             material.tipoMaterial,
             material.fuente,
             formatearFecha(material.fechaActualizacionPrecio)
@@ -105,7 +107,9 @@ function renderizarMateriales(lista) {
         return;
     }
     const agrupaciones = agruparMateriales(lista);
-    Object.entries(agrupaciones).forEach(([nombre, elementos]) => {
+    Object.entries(agrupaciones).sort(([nombreA], [nombreB]) =>
+        nombreA.localeCompare(nombreB, "es"))
+    .forEach(([nombre, elementos]) => {
         const seccion = document.createElement("details");
         seccion.classList.add("agrupacion");
         seccion.open = true;
