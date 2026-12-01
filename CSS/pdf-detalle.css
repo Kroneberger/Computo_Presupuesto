@@ -1,0 +1,410 @@
+
+/* =====================================
+   GENERAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #e9edf1;
+    color: #283442;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+}
+
+.documento-pdf {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 15mm;
+    background: #fff;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =====================================
+   ACCIONES
+===================================== */
+
+.acciones-pdf {
+    width: 210mm;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-volver,
+.btn-imprimir {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-volver {
+    background: #fff;
+    color: #263b50;
+}
+
+.btn-imprimir {
+    background: #263b50;
+    color: #fff;
+}
+
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.encabezado-documento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 18px;
+    background: #263b50;
+    color: #fff;
+    border-radius: 5px;
+}
+
+.identidad-documento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca-documento {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.nombre-sistema {
+    margin: 0;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.subtitulo-sistema {
+    margin: 5px 0 0;
+    color: #cbd5df;
+    font-size: 10px;
+}
+
+.tipo-documento {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+}
+
+.tipo-documento span {
+    color: #cbd5df;
+    font-size: 9px;
+}
+
+.tipo-documento strong {
+    font-size: 10px;
+}
+
+
+/* =====================================
+   DATOS DE OBRA
+===================================== */
+
+.datos-obra {
+    margin-top: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #263b50;
+}
+
+.etiqueta-seccion {
+    color: #687b8e;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.datos-obra h1 {
+    margin: 7px 0 16px;
+    color: #263b50;
+    font-size: 22px;
+}
+
+.datos-obra-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 25px;
+}
+
+.datos-obra-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.datos-obra-grid span {
+    color: #73808d;
+    font-size: 10px;
+}
+
+.datos-obra-grid strong {
+    font-size: 11px;
+}
+
+
+/* =====================================
+   TITULOS DE SECCION
+===================================== */
+
+.seccion-computo {
+    margin-top: 24px;
+}
+
+.titulo-seccion {
+    margin-bottom: 15px;
+}
+
+.titulo-seccion h2 {
+    margin: 5px 0 0;
+    color: #263b50;
+    font-size: 18px;
+}
+
+
+/* =====================================
+   RUBROS
+===================================== */
+
+.bloque-rubro {
+    margin-bottom: 24px;
+    break-inside: avoid;
+}
+
+.encabezado-rubro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    background: #263b50;
+    color: #fff;
+}
+
+.encabezado-rubro span {
+    color: #cbd5df;
+    font-size: 9px;
+}
+
+.encabezado-rubro h3 {
+    margin: 3px 0 0;
+    font-size: 14px;
+}
+
+.encabezado-rubro > strong {
+    font-size: 13px;
+}
+
+
+/* =====================================
+   ITEMS
+===================================== */
+
+.bloque-item {
+    margin-top: 13px;
+}
+
+.encabezado-item {
+    display: grid;
+    grid-template-columns: 55px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 9px;
+    background: #e9edf1;
+    color: #263b50;
+}
+
+.encabezado-item > span:first-child {
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.encabezado-item strong {
+    font-size: 11px;
+}
+
+.subtotal-item {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   TABLAS
+===================================== */
+
+.tabla-computo {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 9px;
+}
+
+.tabla-computo th {
+    padding: 7px 5px;
+    background: #f1f3f5;
+    color: #526274;
+    border-bottom: 1px solid #cbd3db;
+    text-align: left;
+    font-size: 8px;
+}
+
+.tabla-computo td {
+    padding: 8px 5px;
+    border-bottom: 1px solid #e0e5e9;
+    overflow-wrap: anywhere;
+}
+
+.tabla-computo th:nth-child(1),
+.tabla-computo td:nth-child(1) {
+    width: 10%;
+}
+
+.tabla-computo th:nth-child(2),
+.tabla-computo td:nth-child(2) {
+    width: 30%;
+}
+
+.tabla-computo th:nth-child(3),
+.tabla-computo td:nth-child(3) {
+    width: 8%;
+}
+
+.tabla-computo th:nth-child(4),
+.tabla-computo td:nth-child(4) {
+    width: 12%;
+}
+
+.tabla-computo th:nth-child(5),
+.tabla-computo td:nth-child(5) {
+    width: 20%;
+}
+
+.tabla-computo th:nth-child(6),
+.tabla-computo td:nth-child(6) {
+    width: 20%;
+}
+
+.numero {
+    text-align: right !important;
+    white-space: nowrap;
+}
+
+.fila-observacion td {
+    padding: 6px 8px;
+    background: #f7f8fa;
+    color: #657486;
+    font-size: 9px;
+}
+
+
+/* =====================================
+   TOTAL GENERAL
+===================================== */
+
+.total-general {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 16px;
+    background: #263b50;
+    color: #fff;
+    border-radius: 4px;
+    break-inside: avoid;
+}
+
+.total-general span {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.total-general strong {
+    font-size: 19px;
+}
+
+
+/* =====================================
+   PIE
+===================================== */
+
+.pie-documento {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 9px;
+    border-top: 1px solid #cbd3db;
+    color: #788593;
+    font-size: 9px;
+}
+
+
+/* =====================================
+   IMPRESIÓN
+===================================== */
+
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+@media print {
+
+    body {
+        padding: 0;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .documento-pdf {
+        width: 100%;
+        min-height: initial;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .acciones-pdf {
+        display: none;
+    }
+
+    .encabezado-documento,
+    .encabezado-rubro,
+    .total-general,
+    .tabla-computo thead {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .bloque-item {
+        break-inside: avoid;
+    }
+
+    .tabla-computo tr {
+        break-inside: avoid;
+    }
+
+}

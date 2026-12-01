@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de cómputo y presupuesto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/pdf-detalle.css">
+</head>
+<body>
+    <div class="acciones-pdf">
+        <a href="javascript:history.back()" class="btn-volver">
+            ← Volver al proyecto
+        </a>
+        <button id="btn-imprimir" class="btn-imprimir">
+            Descargar PDF
+        </button>
+    </div>
+    <main id="documento-pdf" class="documento-pdf">
+        <!-- ENCABEZADO -->
+        <header class="encabezado-documento">
+            <div class="identidad-documento">
+                <div class="marca-documento">CP</div>
+                <div>
+                    <p class="nombre-sistema">CÓMPUTO Y PRESUPUESTO</p>
+                    <p class="subtitulo-sistema">
+                        Documentación técnica de obra
+                    </p>
+                </div>
+            </div>
+            <div class="tipo-documento">
+                <span>DOCUMENTO 02</span>
+                <strong>DETALLE DE CÓMPUTO Y PRESUPUESTO</strong>
+            </div>
+        </header>
+        <!-- DATOS DE OBRA -->
+        <section class="datos-obra">
+            <span class="etiqueta-seccion">DATOS DE OBRA</span>
+            <h1 id="nombre-obra">Nombre de la obra</h1>
+            <div class="datos-obra-grid">
+                <div>
+                    <span>Comitente</span>
+                    <strong id="comitente-obra">-</strong>
+                </div>
+                <div>
+                    <span>Ubicación</span>
+                    <strong id="ubicacion-obra">-</strong>
+                </div>
+                <div>
+                    <span>Superficie</span>
+                    <strong id="superficie-obra">-</strong>
+                </div>
+                <div>
+                    <span>Fecha</span>
+                    <strong id="fecha-obra">-</strong>
+                </div>
+            </div>
+        </section>
+        <!-- CONTENIDO DEL CÓMPUTO -->
+        <section class="seccion-computo">
+            <div class="titulo-seccion">
+                <span class="etiqueta-seccion">PLANILLA</span>
+                <h2>Cómputo métrico y presupuesto</h2>
+            </div>
+            <div id="contenido-computo">
+                <!-- El JavaScript genera aquí los rubros,
+                ítems y subítems -->
+            </div>
+        </section>
+        <!-- TOTAL GENERAL -->
+        <section class="total-general">
+            <span>TOTAL GENERAL DEL PRESUPUESTO</span>
+            <strong id="total-general">$ 0,00</strong>
+        </section>
+        <!-- PIE -->
+        <footer class="pie-documento">
+            <span>Detalle de cómputo y presupuesto</span>
+            <span id="pie-nombre-obra"></span>
+        </footer>
+    </main>
+    <script type="module" src="../javascript/pdf-detalle.js"></script>
+</body>
+</html>

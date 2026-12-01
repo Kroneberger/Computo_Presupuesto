@@ -361,7 +361,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
             {insumoId: "MAT-011", cantidad: 1},
             {insumoId: "MAT-038", cantidad: 1},
             {insumoId: "MAT-040", cantidad: 1},
@@ -495,7 +495,7 @@ export const subitemsIniciales = [
 
         descripcionAmpliada: "",
         observaciones: "Se utiliza mortero 1:4 (ver tabla).",
-        fuentesCalculo: ["FUE-6.6", "FUE-3.2"],
+        fuentesCalculo: ["FUE-06.6", "FUE-03.2"],
         estado: "aceptable"
     },
     {

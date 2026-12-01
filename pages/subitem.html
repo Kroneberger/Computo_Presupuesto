@@ -4,29 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ficha técnica | Cómputo y Presupuesto</title>
-    <link rel="stylesheet" href="../CSS/subitem.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
-    <script type="module" src="../javascript/subitem.js"></script>
+    <link rel="stylesheet" href="../CSS/subitem.css">
+    <link rel="stylesheet" href="../ejemplos/header.css">
 </head>
 <body>
-<header class="header">
-    <a href="../index.html" class="back-link">← Volver al inicio</a>
-    <h1>CÓMPUTO Y PRESUPUESTO</h1>
-</header>
+    <header class="encabezado-header">
+        <div class="contenedor-header">
+            <a href="../index.html" class="back-link">
+                ← Volver al inicio
+            </a>
+            <a href="javascript:history.back()" class="back-link">
+                ← Volver anterior
+            </a>
+            <h1>Ejemplo de Header y Nav para subpaginas</h1>
+            <p>
+                Ficha tecnica del sub-item.
+            </p>
+        </div>
+    </header>
 <main class="container">
     <div class="page-heading">
-    <div>
-        <h2>Ficha técnica del subítem</h2>
-        <p>
-            Información e insumos del subitem.Materiales, mano de obra y equipos.
-        </p>
+        <div>
+            <h2>Ficha técnica del subítem</h2>
+            <p>
+                Información e insumos del subitem.Materiales, mano de obra y equipos.
+            </p>
+        </div>
+        <div class="estado-container">
+            <span id="estado" class="estado"></span>
+        </div>
     </div>
-    <div class="estado-container">
-        <span id="estado" class="estado"></span>
-    </div>
-</div>
     <!-- IDENTIFICACIÓN -->
     <section class="panel panel-identificacion">
         <h3>01. Identificación del subítem</h3>
@@ -85,10 +95,9 @@
         <p class="descripcion-seccion">
             Referencias bibliográficas y técnicas utilizadas para determinar los consumos y rendimientos del subítem.
         </p>
+        <small>Haz click para ir a la fuente</small>
         <div id="lista-fuentes"></div>
-    </section>
-    <!-- ACCIONES -->
-    <section class="actions">
-</main>
+    </main>
+    <script type="module" src="../javascript/subitem.js"></script>
 </body>
 </html>

@@ -61,6 +61,12 @@ function estado () {
     if (subItemActual.estado === "borrador"){
         estadoSubItem.classList.add("estado-borrador");
     }
+    else if (subItemActual.estado === "aceptable"){
+        estadoSubItem.classList.add("estado-aceptable");
+    }
+    else if (subItemActual.estado === "publicado"){
+        estadoSubItem.classList.add("estado-publicado");
+    }
 }
     
 

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto | Cómputo y Presupuesto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/subitem.css">
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/paginas.css">
+    <link rel="stylesheet" href="../CSS/proyecto.css">
+    <script src="../javascript/proyecto.js" defer></script>
+    <link rel="stylesheet" href="../ejemplos/header.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN GENERAL -->
+    <header class="encabezado-header">
+        <div class="contenedor-header">
+            <a href="../index.html" class="back-link">
+                ← Volver al inicio
+            </a>
+            <h1>Ficha tecnica de proyecto</h1>
+            <p>
+                Ficha tecnica del proyecto. Computo y presupuesto.
+            </p>
+        </div>
+    </header>
+    <!-- Acá colocamos el mismo nav de las demás páginas -->
+    <main class="contenedor pagina-proyecto">
+        <!-- VOLVER AL LISTADO -->
+        <div class="navegacion-proyecto">
+            <a href="proyectos.html" class="volver-proyectos">
+                ← Volver a proyectos
+            </a>
+            <span id="identificador-proyecto" class="identificador-proyecto">
+                PROY-000000
+            </span>
+        </div>
+        <!-- ENCABEZADO DEL PROYECTO -->
+        <section class="encabezado-ficha-proyecto">
+            <div class="informacion-principal-proyecto">
+                <div class="titulo-proyecto">
+                    <span id="estado-proyecto" class="estado-proyecto">
+                        En curso
+                    </span>
+                    <h1 id="nombre-proyecto">
+                        Nombre del proyecto
+                    </h1>
+                    <p id="ubicacion-proyecto">
+                        Ubicación del proyecto
+                    </p>
+                </div>
+                <button class="boton-editar-datos" id="boton-editar-datos" type="button">
+                    Editar datos
+                </button>
+            </div>
+            <!-- DATOS RESUMIDOS -->
+            <div class="datos-generales-proyecto">
+                <div class="dato-general-proyecto">
+                    <span>Comitente</span>
+                    <strong id="comitente-proyecto">
+                        Sin especificar
+                    </strong>
+                </div>
+                <div class="dato-general-proyecto">
+                    <span>Superficie</span>
+                    <strong id="superficie-proyecto">
+                        0 m²
+                    </strong>
+                </div>
+                <div class="dato-general-proyecto">
+                    <span>Fecha de inicio</span>
+                    <strong id="fecha-proyecto">
+                        Sin fecha
+                    </strong>
+                </div>
+                <div class="dato-general-proyecto">
+                    <span>Fecha de creación</span>
+                    <strong id="fecha-creacion-proyecto">
+                        Sin fecha
+                    </strong>
+                </div>
+            </div>
+        </section>
+        <!-- DESCRIPCIÓN -->
+        <section class="descripcion-ficha-proyecto">
+            <div class="encabezado-seccion-proyecto">
+                <h2>Descripción de la obra</h2>
+            </div>
+            <p id="descripcion-proyecto">
+                Sin descripción.
+            </p>
+        </section>
+        <!-- RESUMEN GENERAL -->
+        <section class="resumen-ficha-proyecto">
+            <div class="encabezado-seccion-proyecto">
+                <h2>Resumen del proyecto</h2>
+                <p>Estado general de la documentación de obra.</p>
+            </div>
+            <div class="indicadores-ficha-proyecto">
+                <article class="indicador-ficha-proyecto">
+                    <div class="icono-indicador">
+                        <span>01</span>
+                    </div>
+                    <div>
+                        <span>Ítems computados</span>
+                        <strong id="total-items-computados">0</strong>
+                    </div>
+                </article>
+                <article class="indicador-ficha-proyecto">
+                    <div class="icono-indicador">
+                        <span>02</span>
+                    </div>
+                    <div>
+                        <span>Subítems computados</span>
+                        <strong id="total-subitems-computados">0</strong>
+                    </div>
+                </article>
+                <article class="indicador-ficha-proyecto">
+                    <div class="icono-indicador">
+                        <span>03</span>
+                    </div>
+                    <div>
+                        <span>Presupuesto total</span>
+                        <strong id="presupuesto-total">$ 0,00</strong>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- MÓDULOS DEL PROYECTO -->
+        <section class="modulos-proyecto">
+            <div class="encabezado-seccion-proyecto">
+                <h2>Gestión del proyecto</h2>
+                <p>
+                    Accedé a las diferentes herramientas de gestión de la obra.
+                </p>
+            </div>
+            <div class="grilla-modulos-proyecto">
+                <!-- CÓMPUTO -->
+                <a href="#seccion-computo" class="tarjeta-modulo-proyecto">
+                    <div class="icono-modulo-proyecto">
+                        <span>01</span>
+                    </div>
+                    <div class="contenido-modulo-proyecto">
+                        <h3>Cómputo métrico</h3>
+                        <p>
+                            Incorporá ítems, cargá cantidades y organizá
+                            las mediciones de la obra.
+                        </p>
+                    </div>
+                    <span class="flecha-modulo">→</span>
+                </a>
+                <!-- PRESUPUESTO -->
+                <a href="#seccion-presupuesto" class="tarjeta-modulo-proyecto">
+                    <div class="icono-modulo-proyecto">
+                        <span>02</span>
+                    </div>
+                    <div class="contenido-modulo-proyecto">
+                        <h3>Presupuesto</h3>
+                        <p>
+                            Visualizá los costos por ítem y el
+                            presupuesto general de la obra.
+                        </p>
+                    </div>
+                    <span class="flecha-modulo">→</span>
+                </a>
+                <!-- DOCUMENTACIÓN -->
+                <a href="#seccion-documentacion" class="tarjeta-modulo-proyecto">
+                    <div class="icono-modulo-proyecto">
+                        <span>03</span>
+                    </div>
+                    <div class="contenido-modulo-proyecto">
+                        <h3>Documentación</h3>
+                        <p>
+                            Generá informes, cómputos y documentos
+                            PDF del proyecto.
+                        </p>
+                    </div>
+                    <span class="flecha-modulo">→</span>
+                </a>
+            </div>
+        </section>
+        <!-- SECCIONES DE LOS FUTUROS MÓDULOS -->
+        <section class="seccion-modulo-proyecto" id="seccion-computo">
+            <div class="encabezado-seccion-computo">
+                <div>
+                    <h2>01. Cómputo métrico</h2>
+                    <p>Gestión de cantidades de obra.</p>
+                </div>
+            </div>
+            <!-- Controles de la tabla -->
+            <div class="controles-computo">
+                <label class="filtro-computo">
+                    <input type="checkbox" id="filtro-computados">
+                    Mostrar solamente subítems computados
+                </label>
+                <div class="acciones-computo">
+                    <button type="button" id="btn-expandir-todo">
+                        Expandir todo
+                    </button>
+                    <button type="button" id="btn-contraer-todo">
+                        Contraer todo
+                    </button>
+                </div>
+            </div>
+            <!-- Resumen -->
+            <div class="resumen-computo">
+                <div class="indicador-computo">
+                    <span>Subítems computados</span>
+                    <strong id="cantidad-subitems-computados">0</strong>
+                </div>
+                <div class="indicador-computo">
+                    <span>Total de subítems</span>
+                    <strong id="cantidad-subitems-total">0</strong>
+                </div>
+            </div>
+            <!-- Tabla -->
+            <div class="contenedor-tabla-computo">
+                <table class="tabla-computo">
+                    <thead>
+                        <tr>
+                            <th class="columna-codigo">Código</th>
+                            <th class="columna-descripcion">Descripción</th>
+                            <th class="columna-unidad">Unidad</th>
+                            <th class="columna-cantidad">Cómputo</th>
+                            <th class="columna-precio-unitario">Precio unitario</th>
+                            <th class="columna-precio-parical">Precio parcial</th>
+                            <th class="columna-observaciones">Observaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-computo">
+                        <!-- Se genera desde JavaScript -->
+                    </tbody>
+                </table>
+                <div id="mensaje-computo-vacio" class="mensaje-computo-vacio" hidden>
+                    No hay subítems para mostrar.
+                </div>
+            </div>
+        </section>
+        <!--SECCION 2: RESUMEN DE PRESUPUESTO-->
+        <section class="seccion-modulo-proyecto" id="seccion-presupuesto">
+            <h2>02. Presupuesto</h2>
+            <p>
+                Resumen económico de la obra y distribución de costos por ítem.
+            </p>
+            <!-- INDICADORES GENERALES -->
+            <div class="indicadores-presupuesto">
+                <article class="tarjeta-indicador-presupuesto">
+                    <span>Presupuesto total</span>
+                    <strong id="presupuesto-total-2">$ 0,00</strong>
+                </article>
+                <article class="tarjeta-indicador-presupuesto">
+                    <span>Superficie</span>
+                    <strong id="resumen-superficie">0 m²</strong>
+                </article>
+                <article class="tarjeta-indicador-presupuesto">
+                    <span>Costo por m²</span>
+                    <strong id="resumen-costo-m2">$ 0,00</strong>
+                </article>
+                <article class="tarjeta-indicador-presupuesto">
+                    <span>Subítems computados</span>
+                    <strong id="resumen-subitems-computados">0</strong>
+                </article>
+            </div>
+            <!-- TABLA DE INCIDENCIAS -->
+            <div class="contenedor-resumen-items">
+                <div class="encabezado-resumen-items">
+                    <h3>Incidencia por ítem</h3>
+                    <p>
+                        Participación de cada ítem en el costo total de la obra.
+                    </p>
+                </div>
+                <div class="tabla-presupuesto-scroll">
+                    <table class="tabla-resumen-presupuesto">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Item</th>
+                                <th>Subítems computados</th>
+                                <th>Costo</th>
+                                <th>Incidencia</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-resumen-presupuesto">
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">TOTAL DEL PRESUPUESTO</td>
+                                <td id="total-tabla-presupuesto">$ 0,00</td>
+                                <td id="total-incidencia-presupuesto"></std>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <p id="mensaje-resumen-presupuesto" hidden>
+                    Todavía no hay subítems computados.
+                </p>
+            </div>
+        </section>
+        <section class="seccion-modulo-proyecto" id="seccion-documentacion">
+            <h2>03. Documentación</h2>
+            <p>
+                Aquí desarrollaremos la generación y exportación
+                de documentos PDF.
+            </p>
+            <div class="conteiner-boton">
+                <a href="pdf-resumen.html" id="btn-pdf-resumen" class="btn-pdf btn-resumen">
+                    Descargar resumen PDF
+                </a>
+                <a href="pdf-detalle.html" id="btn-pdf-detalle" class="btn-pdf btn-planilla">
+                    Descargar detalle de computo y presupuesto
+                </a>
+            </div>
+        </section>
+    </main>
+    <!-- MENSAJE DE ERROR -->
+    <div class="error-proyecto" id="error-proyecto" hidden>
+        <h2>No se encontró el proyecto</h2>
+        <p>
+            El proyecto solicitado no existe o ya fue eliminado.
+        </p>
+        <a href="proyectos.html">
+            Volver al listado de proyectos
+        </a>
+    </div>
+    <script type="module" src="../javascript/resumen-presupuesto.js"></script>
+    <script type="module" src="../javascript/computo.js"></script>
+</body>
+</html>

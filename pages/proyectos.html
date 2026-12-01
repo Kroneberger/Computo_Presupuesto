@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos | Cómputo y Presupuesto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/subitem.css">
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/paginas.css">
+    <link rel="stylesheet" href="../CSS/proyectos.css">
+    <script src="../javascript/proyectos.js" defer></script>
+    <link rel="stylesheet" href="../ejemplos/header.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <header class="encabezado-header">
+        <div class="contenedor-header">
+            <a href="../index.html" class="back-link">
+                ← Volver al inicio
+            </a>
+            <h1>Biblioteca de proyectos</h1>
+            <p>
+                Pestaña de creacion y gestion de proyectos.
+            </p>
+        </div>
+    </header>
+    <!-- Acá colocamos el mismo nav que utilizamos en las demás páginas -->
+    <main class="contenedor pagina-proyectos">
+        <!-- ENCABEZADO -->
+        <section class="encabezado-proyectos">
+            <div class="encabezado-proyectos-texto">
+                <h1>Proyectos</h1>
+                <p>Administración de obras, cómputos métricos y presupuestos.</p>
+            </div>
+            <button class="boton-crear-proyecto" id="boton-crear-proyecto">
+                + Nuevo proyecto
+            </button>
+        </section>
+        <!-- RESUMEN -->
+        <section class="resumen-proyectos">
+            <div class="tarjeta-resumen-proyectos">
+                <span class="resumen-proyectos-titulo">Proyectos registrados</span>
+                <strong id="total-proyectos">0</strong>
+            </div>
+            <div class="tarjeta-resumen-proyectos">
+                <span class="resumen-proyectos-titulo">Proyectos en curso</span>
+                <strong id="proyectos-en-curso">0</strong>
+            </div>
+            <div class="tarjeta-resumen-proyectos">
+                <span class="resumen-proyectos-titulo">Proyectos finalizados</span>
+                <strong id="proyectos-finalizados">0</strong>
+            </div>
+        </section>
+        <!-- LISTADO DE PROYECTOS -->
+        <section class="seccion-listado-proyectos">
+            <div class="encabezado-listado-proyectos">
+                <h2>Mis proyectos</h2>
+                <div class="controles-proyectos">
+                    <input
+                        type="search"
+                        id="buscar-proyecto"
+                        placeholder="Buscar proyecto..."
+                    >
+                    <select id="filtrar-proyectos">
+                        <option value="todos">Todos los proyectos</option>
+                        <option value="en-curso">En curso</option>
+                        <option value="finalizado">Finalizados</option>
+                        <option value="pausado">Pausados</option>
+                    </select>
+                </div>
+            </div>
+            <div class="lista-proyectos" id="lista-proyectos">
+                <!-- Las tarjetas se generan desde JavaScript -->
+            </div>
+            <div class="mensaje-sin-proyectos" id="mensaje-sin-proyectos">
+                <h3>Todavía no hay proyectos</h3>
+                <p>
+                    Comenzá creando tu primer proyecto para gestionar
+                    sus cómputos métricos y presupuestos.
+                </p>
+                <button class="boton-crear-proyecto">
+                    + Crear primer proyecto
+                </button>
+            </div>
+        </section>
+    </main>
+    <!-- MODAL: NUEVO PROYECTO -->
+    <div class="modal-proyecto" id="modal-proyecto">
+        <div class="modal-proyecto-contenido">
+            <div class="modal-proyecto-encabezado">
+                <div>
+                    <h2>Nuevo proyecto</h2>
+                    <p>Ingresá los datos generales de la obra.</p>
+                </div>
+                <button type="button" class="boton-cerrar-modal" id="cerrar-modal-proyecto" aria-label="Cerrar"
+                >
+                    &times;
+                </button>
+            </div>
+            <form id="formulario-proyecto">
+                <div class="campo-proyecto">
+                    <label for="nombre-proyecto">Nombre del proyecto *</label>
+                    <input type="text" id="nombre-proyecto" name="nombre" placeholder="Ej. Vivienda unifamiliar" required
+                    >
+                </div>
+                <div class="grupo-campos-proyecto">
+                    <div class="campo-proyecto">
+                        <label for="comitente-proyecto">Comitente</label>
+                        <input type="text" id="comitente-proyecto" name="comitente" placeholder="Nombre del comitente"
+                        >
+                    </div>
+                    <div class="campo-proyecto">
+                        <label for="ubicacion-proyecto">Ubicación</label>
+                        <input type="text" id="ubicacion-proyecto" name="ubicacion" placeholder="Localidad, provincia"
+                        >
+                    </div>
+                </div>
+                <div class="grupo-campos-proyecto">
+                    <div class="campo-proyecto">
+                        <label for="superficie-proyecto">Superficie (m²)</label>
+                        <input type="number" id="superficie-proyecto" name="superficie" min="0" step="0.01" placeholder="0.00"
+                        >
+                    </div>
+                    <div class="campo-proyecto">
+                        <label for="fecha-proyecto">Fecha de inicio</label>
+                        <input
+                            type="date"
+                            id="fecha-proyecto"
+                            name="fecha"
+                        >
+                    </div>
+                </div>
+                <div class="campo-proyecto">
+                    <label for="descripcion-proyecto">Descripción</label>
+                    <textarea
+                        id="descripcion-proyecto"
+                        name="descripcion"
+                        rows="3"
+                        placeholder="Descripción general de la obra..."
+                    ></textarea>
+                </div>
+                <div class="campo-proyecto">
+                    <label for="estado-proyecto">Estado del proyecto</label>
+                    <select id="estado-proyecto" name="estado">
+                        <option value="en-curso">En curso</option>
+                        <option value="pausado">Pausado</option>
+                        <option value="finalizado">Finalizado</option>
+                    </select>
+                </div>
+                <div class="acciones-modal-proyecto">
+                    <button
+                        type="button"
+                        class="boton-cancelar-proyecto"
+                        id="cancelar-proyecto">Cancelar
+                    </button>
+                    <button type="submit" class="boton-guardar-pr" >Crear proyecto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

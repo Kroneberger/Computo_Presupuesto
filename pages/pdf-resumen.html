@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de presupuesto</title>
+    <link rel="stylesheet" href="../CSS/pdf-resumen.css">
+    <script type="module" src="../javascript/pdf-resumen.js"></script>
+</head>
+<body>
+    <div class="acciones-pdf">
+        <a href="javascript:history.back()" class="btn-volver">
+            Volver al proyecto
+        </a>
+        <button id="btn-imprimir" class="btn-imprimir">
+            Descargar PDF
+        </button>
+    </div>
+    <main id="documento-pdf" class="documento-pdf">
+        <header class="encabezado-documento">
+            <div class="identidad-documento">
+                <div class="marca-documento">
+                    CP
+                </div>
+                <div>
+                    <p class="nombre-sistema">CÓMPUTO Y PRESUPUESTO</p>
+                    <p class="subtitulo-sistema">Documentación técnica de obra</p>
+                </div>
+            </div>
+            <div class="tipo-documento">
+                <span>DOCUMENTO 01</span>
+                <strong>RESUMEN DE PRESUPUESTO</strong>
+            </div>
+        </header>
+        <section class="datos-obra">
+            <div class="titulo-obra">
+                <span class="etiqueta-seccion">PRESUPUESTO DE OBRA</span>
+                <h1 id="nombre-obra">Nombre de la obra</h1>
+            </div>
+            <div class="datos-obra-grid">
+                <div>
+                    <span>Comitente</span>
+                    <strong id="comitente-obra">-</strong>
+                </div>
+                <div>
+                    <span>Ubicación</span>
+                    <strong id="ubicacion-obra">-</strong>
+                </div>
+                <div>
+                    <span>Superficie</span>
+                    <strong id="superficie-obra">-</strong>
+                </div>
+                <div>
+                    <span>Fecha</span>
+                    <strong id="fecha-obra">-</strong>
+                </div>
+            </div>
+        </section>
+        <section class="indicadores-presupuesto">
+            <div class="indicador indicador-principal">
+                <span>COSTO TOTAL DE OBRA</span>
+                <strong id="costo-total">$ 0,00</strong>
+            </div>
+            <div class="indicador">
+                <span>COSTO POR M²</span>
+                <strong id="costo-m2">$ 0,00</strong>
+            </div>
+            <div class="indicador">
+                <span>TAREAS COMPUTADAS</span>
+                <strong id="cantidad-subitems">0</strong>
+            </div>
+        </section>
+        <section class="seccion-tabla">
+            <div class="titulo-seccion">
+                <div>
+                    <span class="etiqueta-seccion">DESGLOSE ECONÓMICO</span>
+                    <h2>Resumen por rubros</h2>
+                </div>
+            </div>
+            <table class="tabla-presupuesto">
+                <thead>
+                    <tr>
+                        <th class="col-codigo">Código</th>
+                        <th>Descripción del rubro</th>
+                        <th class="alinear-derecha">Costo</th>
+                        <th class="alinear-derecha">Incidencia</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-rubros">
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2">TOTAL DEL PRESUPUESTO</td>
+                        <td id="total-tabla" class="alinear-derecha">$ 0,00</td>
+                        <td class="alinear-derecha">100 %</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+        <section class="observaciones-documento" id="seccion-descripcion" hidden>
+            <h3>Descripción de la obra</h3>
+            <p id="descripcion-obra"></p>
+        </section>
+        <footer class="pie-documento">
+            <span>Resumen de presupuesto</span>
+            <span id="pie-nombre-obra"></span>
+        </footer>
+    </main>
+</body>
+</html>

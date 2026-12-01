@@ -1,0 +1,119 @@
+:root {
+    /* Fondos */
+    --color-bg: #f5f7fb;
+    --fondo-header-1: #1e3a5f;
+    --fondo-header-2: #294a6a;
+
+    /* Textos */
+    --color-text: #1f2937;
+    --color-text-light: #ffffff;
+    /* Bordes */
+    --color-border: #d1d5db;
+    --color-border-light: #e5e7eb;
+    /* Sombras */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,.05);
+    --shadow-md:
+        0 4px 14px rgba(0,0,0,.05),
+        0 1px 3px rgba(0,0,0,.08);
+    /* Radios */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    /* Transiciones */
+    --transition-fast: .2s ease;
+    --transition-normal: .3s ease;
+    /* Ancho máximo */
+    --color-white: #ffffff;
+    --fondo-back: rgba(255,255,255,.10);
+    --fondo-back-activo: rgba(255,255,255,.14);
+    --radius-md: 10px;
+    --transition-normal: .25s ease;
+    /*Bordes*/
+    --borde: 1px solid #749ac3;
+    --borde-activo: 1px solid #9aadc3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: "Roboto";
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+.back-link {
+    background-color: var(--fondo-back);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    color: var(--color-white);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: var(--transition-normal);
+    border: var(--borde);
+}
+
+.back-link:hover {
+    background: var(--fondo-back-activo);
+    transform: translateX(-2px);
+    border: var(--borde-activo);
+}
+
+.back-link:active {
+    background: var(--fondo-back-activo);
+}
+
+.container-header {
+    width: min(1100px, 90%);
+    margin: 15px auto;
+}
+
+
+/* ENCABEZADO */
+
+.encabezado-header {
+    padding: 2vh 6%;
+    background: linear-gradient(
+        135deg,
+        var(--fondo-header-1),
+        var(--fondo-header-2)
+    );
+    color: var(--color-text-light);
+    padding: 16px 6%;
+    box-shadow: var(--shadow-md); 
+}
+
+.encabezado-header h1 {
+    margin: 8px 0 2px;
+    font-size: 2rem;
+}
+
+.encabezado-header p {
+    margin: 0;
+    color: #d5dde3;
+}
+
+@media (max-width: 650px) {
+    .back-link {
+        padding: 6px 8px;
+        font-size: 0.9em;
+    }
+
+    .encabezado-header {
+        padding: 1.5vh 5% 1.2vh;
+    }
+
+    .encabezado-header h1 {
+        margin: 6px 0 4px;
+        font-size: 1.6rem;
+    }
+
+    .encabezado-header p {
+    margin: 0;
+    color: #d5dde3;
+    font-size: 0.9em;
+}
+}
