@@ -3,31 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejemplo Header y NAV</title>
+    <title>Ejemplo - Subpágina</title>
+    <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./header.css">
 </head>
 <body>
-    <header class="encabezado-header">
-        <div class="contenedor-header">
-            <a href="../index.html" class="back-link">
-                ← Volver al inicio
-            </a>
-            <a href="javascript:history.back()" class="back-link">
-            ← Volver
-            </a>
-            <h1>Ejemplo de Header y Nav para subpaginas</h1>
-            <p>
-                Este es un ejemplo de header y nav para las paginas, el cual luego se copiara y pegara en todos. Se haran los cambios sobre este archvio y luego en el resto.
-            </p>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <!-- BARRA SUPERIOR -->
+            <nav class="header-nav">
+                <a href="../index.html" class="brand">
+                    <span class="brand-text"><strong>COMPUTO Y PRESUPUESTO</strong></span>
+                </a>
+                <div class="nav-actions">
+                    <a href="../index.html" class="nav-link"><span>⌂</span>Inicio</a>
+                    <button class="nav-link nav-back" id="btn-volver">
+                        <span>←</span>Volver
+                    </button>
+                </div>
+            </nav>
+            <!-- CONTENIDO DEL HEADER -->
+            <div class="header-content">
+                <div class="header-info">
+                    <div class="header-eyebrow">
+                        <span class="eyebrow-line"></span><span>INFORMACIÓN Y RECURSOS</span>
+                    </div>
+                    <h1>Título de la página</h1>
+                    <p>
+                        Una descripción breve que contextualiza
+                        el contenido de esta sección y orienta
+                        al usuario.
+                    </p>
+                </div>
+            </div>
         </div>
     </header>
-    <main class="contenedor">
+    <!-- CONTENIDO -->
+    <main class="main-container">
         <section class="panel">
+            <h2>Contenido principal</h2>
+            <p>
+                Aquí comienza el contenido específico
+                de cada subpágina.
+            </p>
         </section>
     </main>
-
+    <!-- NAVEGACIÓN -->
+    <script>
+        document.getElementById("btn-volver").addEventListener("click", () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "../index.html";
+            }
+        });
+    </script>
 </body>
 </html>

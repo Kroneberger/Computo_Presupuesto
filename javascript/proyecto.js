@@ -72,9 +72,6 @@ function formatearMoneda(valor) {
 // 5. MOSTRAR INFORMACIÓN DEL PROYECTO
 // --------------------------------------------
 function mostrarDatosProyecto(proyecto) {
-    // Identificación
-    document.getElementById("identificador-proyecto").textContent =
-        proyecto.id;
     // Datos principales
     document.getElementById("nombre-proyecto").textContent =
         proyecto.nombre;
@@ -259,7 +256,6 @@ function inicializarProyecto() {
     document.getElementById("boton-editar-datos")
         .addEventListener("click", editarDatosProyecto);
 }
-
-
+const proyecto = obtenerProyectoActual();
 // Ejecutar
 inicializarProyecto();

@@ -7,37 +7,50 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/subitem.css">
     <link rel="stylesheet" href="../CSS/styles.css">
     <link rel="stylesheet" href="../CSS/paginas.css">
     <link rel="stylesheet" href="../CSS/proyecto.css">
+    <link rel="stylesheet" href="../CSS/listadomateriales.css">
     <script src="../javascript/proyecto.js" defer></script>
     <link rel="stylesheet" href="../ejemplos/header.css">
 </head>
 <body>
-    <!-- NAVEGACIÓN GENERAL -->
-    <header class="encabezado-header">
-        <div class="contenedor-header">
-            <a href="../index.html" class="back-link">
-                ← Volver al inicio
-            </a>
-            <h1>Ficha tecnica de proyecto</h1>
-            <p>
-                Ficha tecnica del proyecto. Computo y presupuesto.
-            </p>
+        <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <!-- BARRA SUPERIOR -->
+            <nav class="header-nav">
+                <a href="../index.html" class="brand">
+                    <span class="brand-text"><strong>COMPUTO Y PRESUPUESTO</strong></span>
+                </a>
+                <div class="nav-actions">
+                    <a href="../index.html" class="nav-link"><span>⌂</span>Inicio</a>
+                    <button class="nav-link nav-back" id="btn-volver">
+                        <span>←</span>Volver
+                    </button>
+                </div>
+            </nav>
+            <!-- CONTENIDO DEL HEADER -->
+            <div class="header-content">
+                <div class="header-info">
+                    <div class="header-eyebrow">
+                        <span class="eyebrow-line"></span><span>INFORMACIÓN Y RECURSOS</span>
+                    </div>
+                    <h1>Ficha de proyecto</h1>
+                    <p>
+                        Una descripción breve que contextualiza
+                        el contenido de esta sección y orienta
+                        al usuario.
+                    </p>
+                </div>
+            </div>
         </div>
     </header>
     <!-- Acá colocamos el mismo nav de las demás páginas -->
     <main class="contenedor pagina-proyecto">
-        <!-- VOLVER AL LISTADO -->
-        <div class="navegacion-proyecto">
-            <a href="proyectos.html" class="volver-proyectos">
-                ← Volver a proyectos
-            </a>
-            <span id="identificador-proyecto" class="identificador-proyecto">
-                PROY-000000
-            </span>
-        </div>
         <!-- ENCABEZADO DEL PROYECTO -->
         <section class="encabezado-ficha-proyecto">
             <div class="informacion-principal-proyecto">
@@ -180,6 +193,20 @@
                     </div>
                     <span class="flecha-modulo">→</span>
                 </a>
+                <!-- LISTADO DE MATERIALES -->
+                <a href="#seccion-materiales" class="tarjeta-modulo-proyecto">
+                    <div class="icono-modulo-proyecto">
+                        <span>04</span>
+                    </div>
+                    <div class="contenido-modulo-proyecto">
+                        <h3>Listado de materiales</h3>
+                        <p>
+                            Consultá las cantidades necesarias de materiales
+                            y prepará las compras para ejecutar la obra.
+                        </p>
+                    </div>
+                    <span class="flecha-modulo">→</span>
+                </a>
             </div>
         </section>
         <!-- SECCIONES DE LOS FUTUROS MÓDULOS -->
@@ -215,6 +242,7 @@
                     <span>Total de subítems</span>
                     <strong id="cantidad-subitems-total">0</strong>
                 </div>
+                <h3>Ingresa cantidades a los subitems segun tu obra</h3>
             </div>
             <!-- Tabla -->
             <div class="contenedor-tabla-computo">
@@ -289,7 +317,7 @@
                             <tr>
                                 <td colspan="3">TOTAL DEL PRESUPUESTO</td>
                                 <td id="total-tabla-presupuesto">$ 0,00</td>
-                                <td id="total-incidencia-presupuesto"></std>
+                                <td id="total-incidencia-presupuesto"></td>
                             </tr>
                         </tfoot>
                     </table>
@@ -314,6 +342,85 @@
                 </a>
             </div>
         </section>
+        <!-- ======================================
+            SECCIÓN 04: LISTADO DE MATERIALES
+        ====================================== -->
+        <section class="seccion-modulo-proyecto" id="seccion-materiales">
+            <div class="encabezado-seccion-materiales">
+                <div>
+                    <h2>04. Listado de materiales</h2>
+                    <p>
+                        Materiales necesarios para la ejecución
+                        de la obra según el cómputo realizado.
+                    </p>
+                </div>
+            </div>
+            <!-- INDICADORES GENERALES -->
+            <div class="indicadores-materiales">
+                <article class="tarjeta-indicador-material">
+                    <span>Materiales diferentes</span>
+                    <strong id="total-materiales">0</strong>
+                </article>
+                <article class="tarjeta-indicador-material">
+                    <span>Subitems</span>
+                    <strong id="total-subitems-materiales">0</strong>
+                </article>
+                <article class="tarjeta-indicador-material">
+                    <span>Costo total de compra</span>
+                    <strong id="costo-total-materiales">$ 0,00</strong>
+                </article>
+            </div>
+            <!-- CONTROLES -->
+            <div class="controles-listado-materiales">
+                <div class="buscador-materiales">
+                    <input
+                        type="search"
+                        id="buscar-material-listado"
+                        placeholder="Buscar por código o nombre..."
+                    >
+                </div>
+                <div class="filtros-materiales">
+                    <select id="filtro-agrupacion-material">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                    <button type="button" id="btn-expandir-materiales">
+                        Expandir todo
+                    </button>
+                    <button type="button" id="btn-contraer-materiales">
+                        Contraer todo
+                    </button>
+                </div>
+            </div>
+            <!-- TABLA GENERAL -->
+            <div class="contenedor-tabla-materiales">
+                <table class="tabla-listado-materiales">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Material</th>
+                            <th>Unidad comercial</th>
+                            <th>Cantidad necesaria</th>
+                            <th>Cantidad de compra</th>
+                            <th>Precio unitario</th>
+                            <th>Costo total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-listado-materiales">
+                        <!-- Se genera desde JavaScript -->
+                    </tbody>
+                </table>
+                <div id="mensaje-materiales-vacio" class="mensaje-materiales-vacio" hidden>
+                    No hay materiales asociados a los subítems computados.
+                </div>
+            </div>
+            <!-- RESUMEN FINAL -->
+            <div class="resumen-final-materiales">
+                <div>
+                    <span>Inversión estimada en materiales</span>
+                    <strong id="total-final-materiales">$ 0,00</strong>
+                </div>
+            </div>
+        </section>
     </main>
     <!-- MENSAJE DE ERROR -->
     <div class="error-proyecto" id="error-proyecto" hidden>
@@ -325,7 +432,17 @@
             Volver al listado de proyectos
         </a>
     </div>
+    <script>
+        document.getElementById("btn-volver").addEventListener("click", () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "../index.html";
+            }
+        });
+    </script>
     <script type="module" src="../javascript/resumen-presupuesto.js"></script>
     <script type="module" src="../javascript/computo.js"></script>
+    <script type="module" src="../javascript/listadoMateriales.js"></script>
 </body>
 </html>

@@ -113,7 +113,7 @@ function mostrarRubros(resumen) {
     resumen.resumenRubros.forEach(rubro => {
         const fila = document.createElement("tr");
         fila.innerHTML = `
-            <td>${escaparHTML(rubro.id)}</td>
+            <td>${escaparHTML(rubro.id.slice(-2))}</td>
             <td>${escaparHTML(rubro.nombre)}</td>
             <td class="alinear-derecha">
                 ${formatearMoneda(rubro.costo)}

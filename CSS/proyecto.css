@@ -1,171 +1,216 @@
-/* ============================================
-   FICHA INDIVIDUAL DEL PROYECTO
-============================================ */
+
+/* =====================================================
+   COMPUTARQ - FICHA DE PROYECTO
+   Diseño institucional y técnico
+===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES
+===================================================== */
 
 :root {
-    --boton-fondo: #8ac8
+    --proyecto-azul: #243B53;
+    --proyecto-azul-oscuro: #172B3D;
+    --proyecto-azul-medio: #315591;
+    --proyecto-azul-claro: #EAF0F6;
+
+    --proyecto-fondo: #F2F4F7;
+    --proyecto-blanco: #FFFFFF;
+    --proyecto-gris: #627080;
+    --proyecto-gris-claro: #EDF1F5;
+    --proyecto-borde: #DCE2E8;
+
+    --proyecto-verde: #28784D;
+    --proyecto-verde-fondo: #E5F3EA;
+
+    --proyecto-naranja: #A66A1B;
+    --proyecto-naranja-fondo: #FFF2DE;
+
+    --proyecto-rojo: #B64A4A;
+
+    --proyecto-sombra:
+        0 3px 12px rgba(30, 50, 70, 0.045);
+
+    --proyecto-sombra-hover:
+        0 7px 20px rgba(30, 50, 70, 0.09);
+
+    --proyecto-radio: 9px;
+    --proyecto-transicion: 0.25s ease;
 }
 
-* {
-    font-family: "Roboto";
-}
 
-
-
-
-
-
-
+/* =====================================================
+   2. CONTENEDOR GENERAL
+===================================================== */
 
 .pagina-proyecto {
-    padding-top: 25px;
-    padding-bottom: 60px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+
+    padding: 35px 5% 75px;
+
+    color: var(--proyecto-azul-oscuro);
 }
 
-.grilla-modulos-proyecto
-/* ============================================
-   NAVEGACIÓN
-============================================ */
-
-.navegacion-proyecto {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
+.pagina-proyecto,
+.pagina-proyecto * {
+    box-sizing: border-box;
 }
 
-.volver-proyectos {
-    color: var(--color-principal, #315c75);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
+.pagina-proyecto h1,
+.pagina-proyecto h2,
+.pagina-proyecto h3,
+.pagina-proyecto h4,
+.pagina-proyecto p {
+    margin-top: 0;
 }
 
-.volver-proyectos:hover {
-    opacity: 0.7;
-}
-
-.identificador-proyecto {
-    color: var(--color-texto-secundario, #888);
-    font-size: 0.8rem;
-    letter-spacing: 0.5px;
+.pagina-proyecto button,
+.pagina-proyecto input,
+.pagina-proyecto select {
+    font-family: inherit;
 }
 
 
-/* ============================================
-   ENCABEZADO DE LA FICHA
-============================================ */
+/* =====================================================
+   3. ENCABEZADO DE LA FICHA
+===================================================== */
 
 .encabezado-ficha-proyecto {
-    padding: 28px;
-    border: 1px solid var(--color-borde, #ddd);
+    padding: 30px;
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
     border-radius: 12px;
-    background: var(--color-fondo-tarjeta, white);
-    margin-bottom: 25px;
+
+    box-shadow: var(--proyecto-sombra);
+
+    margin-bottom: 28px;
 }
 
 .informacion-principal-proyecto {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 20px;
+    gap: 25px;
+
     margin-bottom: 28px;
 }
 
 .titulo-proyecto h1 {
     margin: 12px 0 7px;
+
+    color: var(--proyecto-azul-oscuro);
     font-size: 2rem;
+    font-weight: 750;
+    letter-spacing: -0.6px;
 }
 
 .titulo-proyecto p {
     margin: 0;
-    color: var(--color-texto-secundario, #777);
+
+    color: var(--proyecto-gris);
     font-size: 0.95rem;
 }
 
 .boton-editar-datos {
-    padding: 10px 16px;
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 7px;
-    background: transparent;
-    color: inherit;
-    font-size: 0.88rem;
-    font-weight: 600;
+    padding: 10px 17px;
+
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 6px;
+
+    background: var(--proyecto-blanco);
+    color: var(--proyecto-azul);
+
+    font-size: 0.87rem;
+    font-weight: 650;
+
     cursor: pointer;
-    transition: 0.2s ease;
+
+    transition: var(--proyecto-transicion);
 }
 
 .boton-editar-datos:hover {
-    border-color: var(--color-principal, #315c75);
-    color: var(--color-principal, #315c75);
+    background: var(--proyecto-azul-claro);
+    border-color: var(--proyecto-azul-medio);
 }
 
 
-/* Estados */
+/* ESTADOS DEL PROYECTO */
 
 .estado-proyecto {
     display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
+
+    padding: 5px 11px;
+
+    border-radius: 4px;
+
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
 }
 
 .estado-en-curso {
-    background: #e1f2e8;
-    color: #267447;
+    background: var(--proyecto-verde-fondo);
+    color: var(--proyecto-verde);
 }
 
 .estado-pausado {
-    background: #fff0d8;
-    color: #996313;
+    background: var(--proyecto-naranja-fondo);
+    color: var(--proyecto-naranja);
 }
 
 .estado-finalizado {
-    background: #e5eaf5;
-    color: #455c8b;
+    background: var(--proyecto-azul-claro);
+    color: var(--proyecto-azul-medio);
 }
 
 
-/* ============================================
-   DATOS GENERALES
-============================================ */
+/* DATOS GENERALES */
 
 .datos-generales-proyecto {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    padding-top: 22px;
-    border-top: 1px solid var(--color-borde, #eee);
+
+    padding-top: 23px;
+
+    border-top: 1px solid var(--proyecto-borde);
 }
 
 .dato-general-proyecto {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
+
     min-width: 0;
 }
 
 .dato-general-proyecto span {
-    color: var(--color-texto-secundario, #888);
-    font-size: 0.82rem;
+    color: var(--proyecto-gris);
+    font-size: 0.8rem;
+    font-weight: 500;
 }
 
 .dato-general-proyecto strong {
-    font-size: 0.95rem;
+    color: var(--proyecto-azul-oscuro);
+    font-size: 0.94rem;
+    font-weight: 650;
+
     overflow-wrap: anywhere;
 }
 
 
-/* ============================================
-   SECCIONES GENERALES
-============================================ */
+/* =====================================================
+   4. SECCIONES GENERALES
+===================================================== */
 
 .descripcion-ficha-proyecto,
 .resumen-ficha-proyecto,
 .modulos-proyecto {
-    margin-bottom: 40px;
+    margin-bottom: 38px;
 }
 
 .encabezado-seccion-proyecto {
@@ -173,59 +218,80 @@
 }
 
 .encabezado-seccion-proyecto h2 {
-    margin: 0 0 7px;
+    margin-bottom: 7px;
+
+    color: var(--proyecto-azul);
     font-size: 1.35rem;
+    font-weight: 750;
 }
 
 .encabezado-seccion-proyecto p {
     margin: 0;
-    color: var(--color-texto-secundario, #777);
-    font-size: 0.9rem;
+
+    color: var(--proyecto-gris);
+    font-size: 0.88rem;
+    line-height: 1.6;
 }
 
 
-/* ============================================
-   DESCRIPCIÓN
-============================================ */
+/* =====================================================
+   5. DESCRIPCIÓN DEL PROYECTO
+===================================================== */
 
 .descripcion-ficha-proyecto {
-    padding: 23px;
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 10px;
-    background: var(--color-fondo-tarjeta, white);
+    padding: 25px 28px;
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: var(--proyecto-radio);
+
+    box-shadow: var(--proyecto-sombra);
 }
 
 .descripcion-ficha-proyecto .encabezado-seccion-proyecto {
-    margin-bottom: 12px;
+    margin-bottom: 13px;
 }
 
 .descripcion-ficha-proyecto p {
     margin: 0;
-    color: var(--color-texto-secundario, #777);
+
+    color: var(--proyecto-gris);
     font-size: 0.92rem;
-    line-height: 1.7;
+    line-height: 1.8;
+
     white-space: pre-wrap;
 }
 
 
-/* ============================================
-   RESUMEN
-============================================ */
+/* =====================================================
+   6. RESUMEN GENERAL DEL PROYECTO
+===================================================== */
 
 .indicadores-ficha-proyecto {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
 }
 
 .indicador-ficha-proyecto {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 20px;
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 10px;
-    background: var(--color-fondo-tarjeta, white);
+    gap: 17px;
+
+    padding: 22px;
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: var(--proyecto-radio);
+
+    box-shadow: var(--proyecto-sombra);
+
+    transition: var(--proyecto-transicion);
+}
+
+.indicador-ficha-proyecto:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--proyecto-sombra-hover);
 }
 
 .icono-indicador {
@@ -233,60 +299,78 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 43px;
-    height: 43px;
-    border-radius: 9px;
-    background: rgba(49, 92, 117, 0.1);
-    color: var(--color-principal, #315c75);
+
+    width: 45px;
+    height: 45px;
+
+    background: var(--proyecto-azul-claro);
+    border-radius: 8px;
+
+    color: var(--proyecto-azul-medio);
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 750;
 }
 
 .indicador-ficha-proyecto div:last-child {
     display: flex;
     flex-direction: column;
     gap: 6px;
+
     min-width: 0;
 }
 
 .indicador-ficha-proyecto span {
-    color: var(--color-texto-secundario, #888);
-    font-size: 0.82rem;
+    color: var(--proyecto-gris);
+    font-size: 0.8rem;
 }
 
 .indicador-ficha-proyecto strong {
-    font-size: 1.2rem;
+    color: var(--proyecto-azul-oscuro);
+    font-size: 1.3rem;
+    font-weight: 750;
+
     overflow-wrap: anywhere;
 }
 
 
-/* ============================================
-   MÓDULOS DEL PROYECTO
-============================================ */
+/* =====================================================
+   7. MÓDULOS DE GESTIÓN
+===================================================== */
 
 .grilla-modulos-proyecto {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
 
 .tarjeta-modulo-proyecto {
     display: flex;
     align-items: center;
-    gap: 17px;
-    padding: 22px;
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 10px;
-    background: var(--color-fondo-tarjeta, white);
+    gap: 18px;
+
+    min-width: 0;
+    padding: 23px;
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: var(--proyecto-radio);
+
     color: inherit;
     text-decoration: none;
-    transition: 0.2s ease;
+
+    box-shadow: var(--proyecto-sombra);
+
+    transition:
+        transform var(--proyecto-transicion),
+        border-color var(--proyecto-transicion),
+        box-shadow var(--proyecto-transicion);
 }
 
 .tarjeta-modulo-proyecto:hover {
     transform: translateY(-3px);
-    border-color: var(--color-principal, #315c75);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+
+    border-color: #B6C7D8;
+    box-shadow: var(--proyecto-sombra-hover);
 }
 
 .icono-modulo-proyecto {
@@ -294,13 +378,16 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
     width: 48px;
     height: 48px;
-    border-radius: 10px;
-    background: rgba(49, 92, 117, 0.1);
-    color: var(--color-principal, #315c75);
+
+    background: var(--proyecto-azul-claro);
+    border-radius: 8px;
+
+    color: var(--proyecto-azul-medio);
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 750;
 }
 
 .contenido-modulo-proyecto {
@@ -309,381 +396,99 @@
 }
 
 .contenido-modulo-proyecto h3 {
-    margin: 0 0 7px;
+    margin-bottom: 7px;
+
+    color: var(--proyecto-azul);
     font-size: 1rem;
+    font-weight: 700;
 }
 
 .contenido-modulo-proyecto p {
     margin: 0;
-    color: var(--color-texto-secundario, #777);
+
+    color: var(--proyecto-gris);
     font-size: 0.85rem;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .flecha-modulo {
-    color: var(--color-principal, #315c75);
-    font-size: 1.3rem;
+    flex-shrink: 0;
+
+    color: var(--proyecto-azul-medio);
+    font-size: 1.35rem;
+
+    transition: transform var(--proyecto-transicion);
+}
+
+.tarjeta-modulo-proyecto:hover .flecha-modulo {
+    transform: translateX(4px);
 }
 
 
-/* ============================================
-   SECCIONES FUTURAS
-============================================ */
+/* =====================================================
+   8. SECCIONES DE LOS MÓDULOS
+===================================================== */
 
 .seccion-modulo-proyecto {
     scroll-margin-top: 30px;
-    margin-top: 25px;
+
+    margin-top: 30px;
     padding: 30px;
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 10px;
-    background: var(--color-fondo-tarjeta, white);
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 11px;
+
+    box-shadow: var(--proyecto-sombra);
 }
 
-.seccion-modulo-proyecto h2 {
-    margin: 0 0 12px;
-    font-size: 1.2rem;
+.seccion-modulo-proyecto > h2 {
+    margin-bottom: 9px;
+
+    color: var(--proyecto-azul);
+    font-size: 1.3rem;
+    font-weight: 750;
 }
 
-.seccion-modulo-proyecto p {
-    margin: 0;
-    color: var(--color-texto-secundario, #777);
+.seccion-modulo-proyecto > p {
+    margin-bottom: 22px;
+
+    color: var(--proyecto-gris);
+    font-size: 0.9rem;
     line-height: 1.6;
 }
 
 
-/* ============================================
-   ERROR DE PROYECTO
-============================================ */
-
-.error-proyecto {
-    max-width: 550px;
-    margin: 100px auto;
-    padding: 35px;
-    text-align: center;
-}
-
-.error-proyecto h2 {
-    margin-bottom: 12px;
-}
-
-.error-proyecto p {
-    margin-bottom: 20px;
-    color: var(--color-texto-secundario, #777);
-}
-
-.error-proyecto a {
-    color: var(--color-principal, #315c75);
-    font-weight: 600;
-    text-decoration: none;
-}
-
-
-/* ============================================
-   RESPONSIVE
-============================================ */
-
-@media (max-width: 900px) {
-
-    .datos-generales-proyecto {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 22px;
-    }
-
-    .indicadores-ficha-proyecto {
-        grid-template-columns: 1fr;
-    }
-    .grilla-modulos-proyecto {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-@media (max-width: 650px) {
-
-    .informacion-principal-proyecto {
-        flex-direction: column;
-    }
-
-    .encabezado-ficha-proyecto {
-        padding: 20px;
-    }
-
-    .titulo-proyecto h1 {
-        font-size: 1.6rem;
-    }
-
-    .grilla-modulos-proyecto {
-        grid-template-columns: 1fr;
-    }
-
-    .datos-generales-proyecto {
-        gap: 20px 12px;
-    }
-
-    .dato-general-proyecto strong {
-        font-size: 0.85rem;
-    }
-
-    .tarjeta-modulo-proyecto {
-        padding: 17px;
-    }
-
-    .seccion-modulo-proyecto {
-        padding: 22px;
-    }
-
-}
-
-
-
-/* ==========================================
-   MÓDULO DE CÓMPUTO
-========================================== */
+/* =====================================================
+   9. ENCABEZADO DE CÓMPUTO
+===================================================== */
 
 .encabezado-seccion-computo {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     margin-bottom: 25px;
 }
 
-.encabezado-seccion-computo p,
-.encabezado-listado-computo p {
-    color: var(--color-texto-secundario, #777);
-    margin-top: 6px;
-}
-
-
-/* PANEL DE INCORPORACIÓN */
-
-.panel-agregar-computo,
-.panel-listado-computo {
-    background: var(--color-fondo-tarjeta, #fff);
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 25px;
-}
-
-.panel-agregar-computo h3,
-.panel-listado-computo h3 {
-    margin-bottom: 20px;
-}
-
-.formulario-computo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    align-items: end;
-}
-
-.campo-computo {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.campo-computo label {
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.campo-computo select,
-.campo-computo input {
-    width: 100%;
-    min-width: 0;
-    padding: 11px 12px;
-    border: 1px solid var(--color-borde, #ccc);
-    border-radius: 7px;
-    background: var(--color-fondo, #fff);
-    color: inherit;
-    font: inherit;
-}
-
-.campo-computo select:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.campo-cantidad {
-    max-width: 220px;
-}
-
-.formulario-computo button {
-    min-height: 42px;
-    align-self: end;
-}
-
-.ayuda-computo {
-    margin-top: 15px;
-    font-size: 0.85rem;
-    color: var(--color-texto-secundario, #777);
-}
-
-
-/* ENCABEZADO DEL LISTADO */
-
-.encabezado-listado-computo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-#total-subitems-computo {
-    font-size: 0.85rem;
-    color: var(--color-texto-secundario, #777);
-    white-space: nowrap;
-}
-
-
-/* GRUPOS DE ÍTEMS */
-
-.grupo-computo {
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 9px;
-    overflow: hidden;
-    margin-bottom: 18px;
-}
-
-.encabezado-grupo-computo {
-    padding: 15px 18px;
-    background: var(--color-fondo-secundario, #f5f6f7);
-}
-
-.encabezado-grupo-computo span {
-    font-size: 0.8rem;
-    color: var(--color-texto-secundario, #777);
-}
-
-.encabezado-grupo-computo h4 {
-    margin: 4px 0;
-}
-
-.encabezado-grupo-computo small {
-    color: var(--color-texto-secundario, #777);
-}
-
-
-/* TABLA */
-
-.tabla-computo-contenedor {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.tabla-computo {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
-}
-
-.tabla-computo th,
-.tabla-computo td {
-    padding: 13px 15px;
-    text-align: left;
-    border-bottom: 1px solid var(--color-borde, #ddd);
-}
-
-.tabla-computo th {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--color-texto-secundario, #777);
-}
-
-.tabla-computo td {
-    font-size: 0.9rem;
-}
-
-.tabla-computo tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.input-cantidad-computo {
-    width: 110px;
-    padding: 8px 10px;
-    border: 1px solid var(--color-borde, #ccc);
-    border-radius: 6px;
-    background: var(--color-fondo, #fff);
-    color: inherit;
-    font: inherit;
-}
-
-.btn-eliminar-computo {
-    border: none;
-    background: transparent;
-    color: #bd4545;
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.85rem;
-}
-
-.btn-eliminar-computo:hover {
-    text-decoration: underline;
-}
-
-
-/* ESTADO VACÍO */
-
-.estado-vacio-computo {
-    padding: 35px 20px;
-    text-align: center;
-    border: 1px dashed var(--color-borde, #ccc);
-    border-radius: 9px;
-}
-
-.estado-vacio-computo p {
-    font-weight: 600;
+.encabezado-seccion-computo h2 {
     margin-bottom: 7px;
-}
 
-.estado-vacio-computo span {
-    font-size: 0.85rem;
-    color: var(--color-texto-secundario, #777);
-}
-
-
-/* RESPONSIVE */
-
-@media (max-width: 700px) {
-
-    .formulario-computo {
-        grid-template-columns: 1fr;
-    }
-
-    .campo-cantidad {
-        max-width: none;
-    }
-
-    .encabezado-listado-computo {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .panel-agregar-computo,
-    .panel-listado-computo {
-        padding: 16px;
-    }
-
-}
-
-
-/* ==========================================
-   CÓMPUTO MÉTRICO
-========================================== */
-
-.encabezado-seccion-computo {
-    margin-bottom: 25px;
+    color: var(--proyecto-azul);
+    font-size: 1.3rem;
 }
 
 .encabezado-seccion-computo p {
-    margin-top: 6px;
-    color: var(--color-texto-secundario, #777);
+    margin: 0;
+
+    color: var(--proyecto-gris);
+    font-size: 0.88rem;
 }
 
 
-/* CONTROLES */
+/* =====================================================
+   10. CONTROLES DEL CÓMPUTO
+===================================================== */
 
 .controles-computo {
     display: flex;
@@ -691,6 +496,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+
     margin-bottom: 20px;
 }
 
@@ -698,190 +504,270 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 0.9rem;
+
+    color: var(--proyecto-gris);
+    font-size: 0.87rem;
+
     cursor: pointer;
 }
 
 .filtro-computo input {
     width: 16px;
     height: 16px;
-    accent-color: var(--color-principal, #315c75);
+
+    accent-color: var(--proyecto-azul-medio);
     cursor: pointer;
 }
 
 .acciones-computo {
     display: flex;
+    flex-wrap: wrap;
     gap: 9px;
 }
 
 .acciones-computo button {
-    padding: 8px 12px;
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 7px;
-    background: var(--color-fondo-tarjeta, #fff);
-    color: inherit;
+    padding: 9px 13px;
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 6px;
+
+    color: var(--proyecto-azul);
+    font-size: 0.82rem;
+    font-weight: 600;
+
     cursor: pointer;
-    font: inherit;
-    font-size: 0.85rem;
+    transition: var(--proyecto-transicion);
 }
 
 .acciones-computo button:hover {
-    background: var(--color-fondo-secundario, #f1f3f5);
+    background: var(--proyecto-azul-claro);
+    border-color: #B6C7D8;
 }
 
 
-/* RESUMEN */
+/* =====================================================
+   11. RESUMEN DEL CÓMPUTO
+===================================================== */
 
 .resumen-computo {
-    display: flex;
-    gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
     margin-bottom: 20px;
 }
 
 .indicador-computo {
-    flex: 1;
-    padding: 15px 18px;
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 9px;
-    background: var(--color-fondo-tarjeta, #fff);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
+
+    padding: 17px 19px;
+
+    background: var(--proyecto-gris-claro);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 8px;
 }
 
 .indicador-computo span {
-    color: var(--color-texto-secundario, #777);
-    font-size: 0.82rem;
+    color: var(--proyecto-gris);
+    font-size: 0.8rem;
 }
 
 .indicador-computo strong {
+    color: var(--proyecto-azul);
     font-size: 1.4rem;
-    font-weight: 650;
+    font-weight: 750;
+}
+
+.resumen-computo h3 {
+    grid-column: 1 / -1;
+
+    margin: 2px 0 0;
+
+    color: var(--proyecto-gris);
+    font-size: 0.83rem;
+    font-weight: 500;
 }
 
 
-/* CONTENEDOR DE TABLA */
+/* =====================================================
+   12. TABLA DE CÓMPUTO
+===================================================== */
 
 .contenedor-tabla-computo {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid var(--color-borde, #ddd);
-    border-radius: 10px;
-    background: var(--color-fondo-tarjeta, #fff);
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 9px;
 }
 
 .tabla-computo {
     width: 100%;
-    min-width: 680px;
+    min-width: 850px;
+
     border-collapse: collapse;
+    border-spacing: 0;
 }
 
 .tabla-computo th {
-    padding: 13px 15px;
+    padding: 14px 13px;
+
+    background: var(--proyecto-gris-claro);
+    border-bottom: 1px solid var(--proyecto-borde);
+
+    color: var(--proyecto-azul);
+    font-size: 0.79rem;
+    font-weight: 700;
+
     text-align: left;
-    font-size: 0.82rem;
-    font-weight: 650;
-    color: var(--color-texto-secundario, #777);
-    background: var(--color-fondo-secundario, #f5f6f7);
-    border-bottom: 1px solid var(--color-borde, #ddd);
+    white-space: nowrap;
 }
 
 .tabla-computo td {
-    padding: 11px 15px;
-    border-bottom: 1px solid var(--color-borde, #e5e5e5);
-    font-size: 0.9rem;
+    padding: 12px 13px;
+
+    border-bottom: 1px solid #E8ECF0;
+
+    color: var(--proyecto-azul-oscuro);
+    font-size: 0.85rem;
+}
+
+.tabla-computo tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-computo tbody tr:not(.fila-rubro-computo):hover td {
+    background: #F7F9FB;
 }
 
 .columna-codigo {
-    width: 110px;
+    width: 100px;
 }
 
 .columna-unidad {
-    width: 90px;
+    width: 85px;
 }
 
 .columna-cantidad {
-    width: 150px;
+    width: 135px;
+}
+
+.columna-observaciones,
+.celda-observaciones-computo {
+    min-width: 220px;
 }
 
 
-/* FILA DE RUBRO */
+/* =====================================================
+   13. FILAS DE RUBROS
+===================================================== */
 
 .fila-rubro-computo td {
     padding: 0;
-    background: var(--color-fondo-secundario, #f0f2f4);
-    border-bottom: 1px solid var(--color-borde, #ddd);
+
+    background: #E6EDF4;
+    border-bottom: 1px solid #CFDAE5;
 }
 
 .boton-expandir-computo {
-    width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
-    border: none;
+    gap: 11px;
+
+    width: 100%;
+    padding: 15px;
+
     background: transparent;
-    color: inherit;
-    cursor: pointer;
-    text-align: left;
+    border: none;
+
+    color: var(--proyecto-azul);
     font: inherit;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background var(--proyecto-transicion);
 }
 
-.boton-rubro-computo {
-    padding: 15px;
+.boton-expandir-computo:hover {
+    background: #DCE7F1;
 }
 
 .boton-rubro-computo strong {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    font-weight: 750;
 }
 
 .icono-expansion {
-    width: 14px;
+    width: 15px;
     flex-shrink: 0;
-    font-size: 0.7rem;
-    color: var(--color-texto-secundario, #777);
+
+    color: var(--proyecto-azul-medio);
+    font-size: 0.75rem;
 }
 
 .contador-rubro-computo,
 .contador-item-computo {
     margin-left: auto;
-    color: var(--color-texto-secundario, #777);
-    font-size: 0.78rem;
-    font-weight: 400;
+
+    color: var(--proyecto-gris);
+    font-size: 0.76rem;
+    font-weight: 500;
+
     white-space: nowrap;
 }
 
 
-/* FILA DE ÍTEM */
+/* =====================================================
+   14. FILAS DE ÍTEMS
+===================================================== */
 
 .fila-item-computo td {
-    background: var(--color-fondo-tarjeta, #fff);
+    background: #F1F4F7;
 }
 
 .fila-item-computo td:first-child {
-    padding-left: 28px;
-    color: var(--color-texto-secundario, #777);
-    font-weight: 600;
+    padding-left: 29px;
+
+    color: var(--proyecto-azul-medio);
+    font-weight: 700;
 }
 
 .boton-item-computo {
-    padding: 4px 0;
+    padding: 10px 0;
 }
 
 .boton-item-computo strong {
-    font-size: 0.88rem;
+    color: var(--proyecto-azul);
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.fila-item-computo .icono-expansion {
+    color: var(--proyecto-gris);
 }
 
 
-/* FILA DE SUBÍTEM */
+/* =====================================================
+   15. FILAS DE SUBÍTEMS
+===================================================== */
 
 .fila-subitem-computo td {
-    background: var(--color-fondo-tarjeta, #fff);
+    background: var(--proyecto-blanco);
+}
+
+.fila-subitem-computo:nth-child(even) td {
+    background: #FAFBFC;
 }
 
 .codigo-subitem {
-    padding-left: 48px !important;
-    color: var(--color-texto-secundario, #777);
-    font-size: 0.84rem !important;
+    padding-left: 47px !important;
+
+    color: var(--proyecto-gris);
+    font-size: 0.81rem !important;
 }
 
 .descripcion-subitem {
@@ -889,56 +775,401 @@
 }
 
 .unidad-subitem {
-    color: var(--color-texto-secundario, #777);
+    color: var(--proyecto-gris);
+    font-size: 0.82rem;
 }
 
+.enlace-subitem-computo {
+    color: var(--proyecto-azul);
+    text-decoration: none;
+
+    transition: color var(--proyecto-transicion);
+}
+
+.enlace-subitem-computo:hover {
+    color: var(--proyecto-azul-medio);
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   16. CAMPOS DE CANTIDAD Y OBSERVACIONES
+===================================================== */
+
 .celda-cantidad-computo {
-    padding: 6px 15px !important;
+    padding: 8px 20px !important;
 }
 
 .input-cantidad-computo {
-    width: 115px;
+    width: 110px;
     max-width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--color-borde, #ccc);
-    border-radius: 6px;
-    background: var(--color-fondo, #fff);
-    color: inherit;
-    font: inherit;
+
+    padding: 8px 9px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--proyecto-borde);
+    border-left: 3px solid var(--proyecto-azul-medio);
+    border-radius: 5px;
+
+    color: var(--proyecto-azul-oscuro);
+    font-size: 0.85rem;
     text-align: right;
-    font-variant-numeric: tabular-nums;
+
+    transition: border-color var(--proyecto-transicion);
 }
 
 .input-cantidad-computo:focus {
-    outline: 2px solid var(--color-principal, #315c75);
-    outline-offset: 1px;
+    outline: none;
+    border-color: var(--proyecto-azul-medio);
+    box-shadow: 0 0 0 3px rgba(49, 85, 145, 0.10);
 }
 
 .input-cantidad-computo::placeholder {
-    color: var(--color-texto-secundario, #999);
+    color: #A0AAB4;
+}
+
+.input-observaciones-computo {
+    width: 100%;
+
+    padding: 8px 10px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 5px;
+
+    color: var(--proyecto-azul-oscuro);
+    font-size: 0.83rem;
+
+    transition: border-color var(--proyecto-transicion);
+}
+
+.input-observaciones-computo:focus {
+    outline: none;
+    border-color: var(--proyecto-azul-medio);
+    box-shadow: 0 0 0 3px rgba(49, 85, 145, 0.08);
+}
+
+.input-observaciones-computo::placeholder {
+    color: #9AA5B0;
 }
 
 
-/* ESTADO VACÍO */
+/* MENSAJE VACÍO */
 
 .mensaje-computo-vacio {
     padding: 35px 20px;
-    text-align: center;
-    color: var(--color-texto-secundario, #777);
+
+    color: var(--proyecto-gris);
     font-size: 0.9rem;
+    text-align: center;
 }
 
 
-/* RESPONSIVE */
+/* =====================================================
+   17. RESUMEN DE PRESUPUESTO
+===================================================== */
+
+.indicadores-presupuesto {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    margin: 25px 0 35px;
+}
+
+.tarjeta-indicador-presupuesto {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    padding: 21px;
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 8px;
+
+    box-shadow: var(--proyecto-sombra);
+
+    transition: var(--proyecto-transicion);
+}
+
+.tarjeta-indicador-presupuesto:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--proyecto-sombra-hover);
+}
+
+.tarjeta-indicador-presupuesto span {
+    color: var(--proyecto-gris);
+    font-size: 0.8rem;
+}
+
+.tarjeta-indicador-presupuesto strong {
+    color: var(--proyecto-azul);
+    font-size: 1.35rem;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* TABLA DE INCIDENCIAS */
+
+.contenedor-resumen-items {
+    margin-top: 35px;
+}
+
+.encabezado-resumen-items {
+    margin-bottom: 18px;
+}
+
+.encabezado-resumen-items h3 {
+    margin-bottom: 6px;
+
+    color: var(--proyecto-azul);
+    font-size: 1.05rem;
+}
+
+.encabezado-resumen-items p {
+    margin: 0;
+
+    color: var(--proyecto-gris);
+    font-size: 0.85rem;
+}
+
+.tabla-presupuesto-scroll {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 8px;
+}
+
+.tabla-resumen-presupuesto {
+    width: 100%;
+    min-width: 600px;
+
+    border-collapse: collapse;
+    background: var(--proyecto-blanco);
+}
+
+.tabla-resumen-presupuesto th {
+    padding: 14px;
+
+    background: var(--proyecto-gris-claro);
+    border-bottom: 1px solid var(--proyecto-borde);
+
+    color: var(--proyecto-azul);
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabla-resumen-presupuesto td {
+    padding: 13px 14px;
+
+    border-bottom: 1px solid #E8ECF0;
+
+    color: var(--proyecto-azul-oscuro);
+    font-size: 0.85rem;
+}
+
+.tabla-resumen-presupuesto tbody tr:nth-child(even) {
+    background: #FAFBFC;
+}
+
+.tabla-resumen-presupuesto tbody tr:hover {
+    background: #F1F5F9;
+}
+
+.tabla-resumen-presupuesto tfoot {
+    background: #EAF0F6;
+    font-weight: 750;
+}
+
+.tabla-resumen-presupuesto tfoot td {
+    border-top: 2px solid #CBD6E1;
+    border-bottom: none;
+
+    color: var(--proyecto-azul);
+}
+
+#mensaje-resumen-presupuesto {
+    padding: 22px;
+
+    color: var(--proyecto-gris);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+
+/* =====================================================
+   18. DOCUMENTACIÓN Y PDF
+===================================================== */
+
+.conteiner-boton {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+.btn-pdf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 12px 18px;
+
+    background: var(--proyecto-azul);
+    border: 1px solid var(--proyecto-azul);
+    border-radius: 6px;
+
+    color: var(--proyecto-blanco);
+    font-size: 0.82rem;
+    font-weight: 650;
+    letter-spacing: 0.3px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition: var(--proyecto-transicion);
+}
+
+.btn-pdf:hover {
+    background: var(--proyecto-azul-medio);
+    border-color: var(--proyecto-azul-medio);
+
+    transform: translateY(-2px);
+    box-shadow: var(--proyecto-sombra-hover);
+}
+
+
+/* =====================================================
+   19. ERROR DE PROYECTO
+===================================================== */
+
+.error-proyecto {
+    max-width: 550px;
+    margin: 100px auto;
+    padding: 35px;
+
+    background: var(--proyecto-blanco);
+    border: 1px solid var(--proyecto-borde);
+    border-radius: 10px;
+
+    text-align: center;
+    box-shadow: var(--proyecto-sombra);
+}
+
+.error-proyecto h2 {
+    margin-bottom: 12px;
+
+    color: var(--proyecto-azul);
+    font-size: 1.4rem;
+}
+
+.error-proyecto p {
+    margin-bottom: 20px;
+
+    color: var(--proyecto-gris);
+    font-size: 0.9rem;
+}
+
+.error-proyecto a {
+    color: var(--proyecto-azul-medio);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.error-proyecto a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   20. RESPONSIVE - TABLETS
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .datos-generales-proyecto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .indicadores-presupuesto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grilla-modulos-proyecto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   21. RESPONSIVE - CELULARES
+===================================================== */
 
 @media (max-width: 700px) {
 
-    .controles-computo {
-        align-items: flex-start;
-        flex-direction: column;
+    .pagina-proyecto {
+        padding: 25px 5% 50px;
     }
 
-    .resumen-computo {
+    .encabezado-ficha-proyecto {
+        padding: 21px;
+    }
+
+    .informacion-principal-proyecto {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .titulo-proyecto h1 {
+        font-size: 1.65rem;
+    }
+
+    .datos-generales-proyecto {
+        gap: 19px 12px;
+    }
+
+    .dato-general-proyecto strong {
+        font-size: 0.85rem;
+    }
+
+    .indicadores-ficha-proyecto {
+        grid-template-columns: 1fr;
+    }
+
+    .indicador-ficha-proyecto {
+        padding: 18px;
+    }
+
+    .grilla-modulos-proyecto {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-modulo-proyecto {
+        padding: 18px;
+    }
+
+    .seccion-modulo-proyecto {
+        padding: 21px 16px;
+        margin-top: 23px;
+    }
+
+    .seccion-modulo-proyecto > h2 {
+        font-size: 1.15rem;
+    }
+
+    .controles-computo {
+        align-items: flex-start;
         flex-direction: column;
     }
 
@@ -950,221 +1181,65 @@
         flex: 1;
     }
 
-}
-
-
-
-.enlace-subitem-computo {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.enlace-subitem-computo:hover {
-    color: var(--color-principal);
-    text-decoration: underline;
-    cursor: pointer;
-}
-
-
-/* COLUMNA DE OBSERVACIONES */
-
-.columna-observaciones {
-    min-width: 220px;
-}
-
-.celda-observaciones-computo {
-    min-width: 220px;
-}
-
-.input-observaciones-computo {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 8px 10px;
-
-    font: inherit;
-    font-size: 0.9rem;
-
-    border: 1px solid #d5d9df;
-    border-radius: 5px;
-
-    background-color: transparent;
-    color: inherit;
-
-    transition: border-color 0.2s ease;
-}
-
-.input-observaciones-computo:focus {
-    outline: none;
-    border-color: var(--color-principal);
-}
-
-.input-observaciones-computo::placeholder {
-    color: #999;
-    font-size: 0.85rem;
-}
-
-
-
-/* =========================================
-   RESUMEN DE PRESUPUESTO
-========================================= */
-
-.indicadores-presupuesto {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin: 25px 0 35px;
-}
-
-.tarjeta-indicador-presupuesto {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    padding: 22px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: white;
-}
-
-.tarjeta-indicador-presupuesto span {
-    color: #777;
-    font-size: 0.9rem;
-}
-
-.tarjeta-indicador-presupuesto strong {
-    font-size: 1.4rem;
-}
-
-
-/* TABLA DE INCIDENCIAS */
-
-.contenedor-resumen-items {
-    margin-top: 35px;
-}
-
-.encabezado-resumen-items {
-    margin-bottom: 20px;
-}
-
-.encabezado-resumen-items h3 {
-    margin-bottom: 6px;
-}
-
-.encabezado-resumen-items p {
-    margin: 0;
-    color: #777;
-}
-
-.tabla-presupuesto-scroll {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.tabla-resumen-presupuesto {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-}
-
-.tabla-resumen-presupuesto th,
-.tabla-resumen-presupuesto td {
-    padding: 14px;
-    text-align: left;
-    border-bottom: 1px solid #e5e5e5;
-}
-
-.tabla-resumen-presupuesto thead {
-    background: #f3f3f3;
-}
-
-.tabla-resumen-presupuesto th {
-    white-space: nowrap;
-}
-
-.tabla-resumen-presupuesto tbody tr:hover {
-    background: #f8f8f8;
-}
-
-.tabla-resumen-presupuesto tfoot {
-    background: #f3f3f3;
-    font-weight: 700;
-}
-
-.tabla-resumen-presupuesto tfoot td {
-    border-top: 2px solid #ccc;
-}
-
-#mensaje-resumen-presupuesto {
-    padding: 20px;
-    text-align: center;
-    color: #777;
-}
-
-:root {
-    --boton-texto: #334;
-    --boton-fondo: #cdebfb;
-    --transicion-normal: 0.25s ease;
-    --boton-texto-hover: #223;
-    --boton-fondo-hover: #bddbeb;
-}
-
-.btn-pdf {
-    margin-top: 16px;
-    text-decoration: none;
-    padding: 6px 10px;
-    background-color: var(--boton-fondo);
-    border-radius: 12px;
-    border: 1px solid #555;
-    text-align: center;
-    align-content: center;
-    color: var(--boton-texto);
-    transition: var(--transicion-normal);
-    text-transform: uppercase;
-    font-size: 0.95em;
-    font-weight: 500;
-}
-
-.btn-pdf:hover {
-    cursor: pointer;
-    background-color: var(--boton-fondo-hover);
-    border: 1px solid #333;
-    color: var(--boton-texto-hover);
-}
-
-
-.conteiner-boton {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 20px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 1000px) {
-
-    .indicadores-presupuesto {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .resumen-computo {
+        grid-template-columns: 1fr;
     }
-
-}
-
-@media (max-width: 600px) {
 
     .indicadores-presupuesto {
         grid-template-columns: 1fr;
     }
 
     .tarjeta-indicador-presupuesto {
-        padding: 10px 16px;
+        padding: 17px;
     }
 
     .conteiner-boton {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 6px;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .descripcion-ficha-proyecto {
+        padding: 21px;
+    }
+
 }
 
+
+/* =====================================================
+   22. RESPONSIVE - CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .pagina-proyecto {
+        padding-right: 4%;
+        padding-left: 4%;
+    }
+
+    .datos-generales-proyecto {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .icono-modulo-proyecto {
+        width: 40px;
+        height: 40px;
+    }
+
+    .tarjeta-modulo-proyecto {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .contenido-modulo-proyecto h3 {
+        font-size: 0.92rem;
+    }
+
+    .contenido-modulo-proyecto p {
+        font-size: 0.8rem;
+    }
+
+    .acciones-computo {
+        flex-direction: column;
+    }
 
 }

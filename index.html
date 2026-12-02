@@ -7,56 +7,57 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/styles.css">
 </head>
 <body>
-    <!-- ENCABEZADO -->
-    <header class="header">
-        <div class="header-top">
-            <img src="Assets/icons/Logo-HK.png" alt="Logo">
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header class="header-principal">
+        <!-- LOGO Y NOMBRE -->
+        <a href="#inicio" class="header-top">
+            <img src="Assets/icons/Logo-HK.png" alt="Logo de COMPUTARQ">
             <div class="logo-info">
-                <span class="logo-title">
-                        COMPUTARQ
-                </span>
+                <span class="logo-title">COMPUTARQ</span>
+                <span class="logo-subtitle">CÓMPUTO Y PRESUPUESTO</span>
             </div>
-        </div>
-        <header class="encabezado">
-            <nav class="navegacion-principal">
-                <!-- MENÚ PRINCIPAL -->
-                <div class="menu-navegacion">
-                    <!-- BIBLIOTECA -->
-                    <div class="nav-grupo">
-                        <button type="button" class="nav-link nav-boton" id="boton-biblioteca" aria-expanded="false" aria-controls="submenu-biblioteca">
-                            Biblioteca
-                            <span class="flecha-menu">⌄</span>
-                        </button>
-                        <div class="submenu-navegacion" id="submenu-biblioteca">
-                            <a href="pages/listasubitems.html" class="nav-link">Subítems</a>
-                            <a href="pages/materiales.html" class="nav-link">Materiales</a>
-                            <a href="pages/manodeobra.html" class="nav-link">Mano de obra</a>
-                            <a href="pages/equipos.html" class="nav-link">Equipos</a>
-                            <a href="pages/fuentes.html" class="nav-link">Fuentes de calculo</a>
-                            <a href="pages/rendimientos.html" class="nav-link">Rendimiento</a>
-                            <a href="ejemplos/header.html" class="nav-link">Ejemplo header</a>
-                        </div>
-                    </div>
-                    <!-- PROYECTOS -->
-                    <div class="nav-grupo">
-                        <button type="button" class="nav-link nav-boton" id="boton-proyectos" aria-expanded="false" aria-controls="submenu-proyectos">
-                            Proyectos
-                            <span class="flecha-menu">⌄</span>
-                        </button>
-                        <div class="submenu-navegacion" id="submenu-proyectos">
-                            <a href="pages/proyectos.html" class="nav-link">
-                                Mis proyectos
-                            </a>
-                        </div>
-                    <!-- INICIO -->
-                    <a href="#informacion" class="nav-link">Información</a>
+        </a>
+        <!-- NAVEGACIÓN -->
+        <nav class="navegacion-principal">
+            <div class="menu-navegacion">
+                <!-- BIBLIOTECA -->
+                <div class="nav-grupo">
+                    <button type="button" class="nav-link nav-boton" id="boton-biblioteca" aria-expanded="false" aria-controls="submenu-biblioteca">
+                        Biblioteca
+                        <span class="flecha-menu">⌄</span>
+                    </button>
+                    <div class="submenu-navegacion" id="submenu-biblioteca">
+                        <a href="pages/listasubitems.html" class="nav-link">Subítems</a>
+                        <a href="pages/materiales.html" class="nav-link">Materiales</a>
+                        <a href="pages/manodeobra.html" class="nav-link">Mano de obra</a>
+                        <a href="pages/equipos.html" class="nav-link">Equipos</a>
+                        <a href="pages/fuentes.html" class="nav-link">Fuentes de cálculo</a>
+                        <a href="pages/rendimientos.html" class="nav-link">Rendimientos</a>
                     </div>
                 </div>
-            </nav>
-        </header>
+                <!-- PROYECTOS -->
+                <div class="nav-grupo">
+                    <button type="button" class="nav-link nav-boton" id="boton-proyectos" aria-expanded="false" aria-controls="submenu-proyectos">
+                        Proyectos
+                        <span class="flecha-menu">⌄</span>
+                    </button>
+                    <div class="submenu-navegacion" id="submenu-proyectos">
+                        <a href="pages/proyectos.html" class="nav-link">
+                            Mis proyectos
+                        </a>
+                    </div>
+                </div>
+                <!-- INFORMACIÓN -->
+                <a href="#informacion" class="nav-link">
+                    Información
+                </a>
+            </div>
+        </nav>
     </header>
     <!-- CONTENIDO PRINCIPAL -->
     <main>
@@ -333,12 +334,58 @@
         <!-- INFORMACION -->
         <section id="informacion" class="informacion">
             <div class="titulo-seccion">
-                <span>EL PROYECTO</span>
                 <h2>Acerca de la plataforma</h2>
             </div>
             <p>
                 El objetivo de este sitio es ser una base de datos e informacion acerca de cada tarea dentro de una obra, tanto de materiales como de mano de obra o equipos, asi como tambien cantidad de los mismos, consumos, rendimientos, etc. Por el momento no tiene como objeto el calculo de computo y presupuesto dentro de un proyecto, sino mas bien un lugar donde se pueda sacar informacion de manera precisa y ordenada, y luego volcarla a un programa de calculo.
             </p>
+            <div class="personal-conteiner">
+                <h2>Sobre Mi</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores eligendi quod obcaecati fuga eius quis asperiores veritatis dignissimos odit. Quia, cum reprehenderit quas optio nesciunt doloribus! Unde dignissimos quam explicabo.</p>
+            </div>
+        </section>
+        <section class="faq-section">
+            <div class="faq-container">
+                <div class="faq-header">
+                    <h2>Preguntas frecuentes</h2>
+                    <p>Encontrá respuestas a las consultas más habituales.</p>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>¿Qué es Cómputo y Presupuesto?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Respuesta a la pregunta frecuente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>¿Cómo puedo crear un proyecto?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Respuesta a la pregunta frecuente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>¿Puedo exportar mis presupuestos?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Respuesta a la pregunta frecuente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
     <!-- PIE DE PAGINA -->
@@ -347,7 +394,7 @@
     <div class="footer-info">
         <h3>Cómputo y Presupuesto</h3>
         <p>Biblioteca técnica de construcción.</p>
-        <span>Plataforma creada por Hernan Kroneberger. Version 0.2.2</span>
+        <span>Plataforma creada por Hernan Kroneberger. Version 0.2.3</span>
     </div>
     <div class="footer-contacto">
         <h4>Contacto</h4>

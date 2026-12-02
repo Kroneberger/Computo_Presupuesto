@@ -7,6 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/subitem.css">
     <link rel="stylesheet" href="../CSS/styles.css">
     <link rel="stylesheet" href="../CSS/paginas.css">
@@ -14,16 +16,35 @@
     <link rel="stylesheet" href="../ejemplos/header.css">
 </head>
 <body>
-    <header class="encabezado-header">
-        <div class="contenedor-header">
-            <a href="../index.html" class="back-link">← Volver al inicio</a>
-            <a href="javascript:history.back()" class="back-link">
-                ← Volver anterior
-            </a>
-            <h1>Biblioteca de mano de obra</h1>
-            <p>
-                Consulta de categorías laborales, unidades y recursos disponibles.
-            </p>
+        <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <!-- BARRA SUPERIOR -->
+            <nav class="header-nav">
+                <a href="../index.html" class="brand">
+                    <span class="brand-text"><strong>COMPUTO Y PRESUPUESTO</strong></span>
+                </a>
+                <div class="nav-actions">
+                    <a href="../index.html" class="nav-link"><span>⌂</span>Inicio</a>
+                    <button class="nav-link nav-back" id="btn-volver">
+                        <span>←</span>Volver
+                    </button>
+                </div>
+            </nav>
+            <!-- CONTENIDO DEL HEADER -->
+            <div class="header-content">
+                <div class="header-info">
+                    <div class="header-eyebrow">
+                        <span class="eyebrow-line"></span><span>INFORMACIÓN Y RECURSOS</span>
+                    </div>
+                    <h1>Fuentes</h1>
+                    <p>
+                        Una descripción breve que contextualiza
+                        el contenido de esta sección y orienta
+                        al usuario.
+                    </p>
+                </div>
+            </div>
         </div>
     </header>
     <main class="container">
@@ -54,6 +75,15 @@
             <div id="lista-fuentes" class="grid-fuentes"></div>
         </section>
     </main>
+    <script>
+        document.getElementById("btn-volver").addEventListener("click", () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "../index.html";
+            }
+        });
+    </script>
     <script type="module" src="../javascript/fuentes.js"></script>
 </body>
 </html>

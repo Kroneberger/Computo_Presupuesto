@@ -11,6 +11,24 @@
     MENU DESPLEGABLE DE RUBROS
 ================================= */
 
+
+const faqItems = document.querySelectorAll(".faq-item");
+faqItems.forEach(item => {
+    const pregunta = item.querySelector(".faq-question");
+    pregunta.addEventListener("click", () => {
+        const estabaAbierta = item.classList.contains("active");
+        // Cerramos todas las preguntas
+        faqItems.forEach(elemento => {
+            elemento.classList.remove("active");
+        });
+        // Abrimos la seleccionada si estaba cerrada
+        if (!estabaAbierta) {
+            item.classList.add("active");
+        }
+    });
+});
+
+
 /* =================================
     1. BASE DE DATOS DE PRUEBA
 ================================= */

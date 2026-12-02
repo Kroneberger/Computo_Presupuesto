@@ -1,7 +1,14 @@
 // ============================================
 // RESUMEN DE PRESUPUESTO
 // ============================================
+// BIBLIOTECAS
+import { rubros as rubrosBiblioteca } from "./database/items.js";
+import { subitemsIniciales } from "./database/subitems.js";
+import { materiales } from "./database/materiales.js";
+import { manoObra } from "./database/manodeobra.js";
+import { equipos } from "./database/equipos.js";
 
+import { calcularAPU } from "./apu.js";
 // 1. CONFIGURACIÓN
 const CLAVE_PROYECTOS = "computo_presupuesto_proyectos";
 const parametrosURL = new URLSearchParams(window.location.search);
@@ -11,6 +18,19 @@ function obtenerProyecto() {
     const datos = localStorage.getItem(CLAVE_PROYECTOS);
     const proyectos = datos ? JSON.parse(datos) : [];
     return proyectos.find(proyecto => proyecto.id === idProyecto);
+}
+// 3. OBTENER EL APU ACTUALIZADO
+function obtenerAPUActual(subitemId) {
+    const subitemBiblioteca = subitemsIniciales.find(
+        subitem => subitem.id === subitemId
+    );
+    if (!subitemBiblioteca) return null;
+    return calcularAPU(
+        subitemBiblioteca,
+        materiales,
+        manoObra,
+        equipos
+    );
 }
 // 3. ELEMENTOS HTML
 const elementoPresupuestoTotal =
@@ -38,51 +58,56 @@ function formatearMoneda(valor) {
 }
 // 5. CALCULAR EL RESUMEN POR RUBRO
 
+// 5. CALCULAR EL RESUMEN POR RUBRO
+
 function calcularResumen(proyecto) {
     let costoTotal = 0;
     let totalSubitemsComputados = 0;
     const items = Array.isArray(proyecto.computo)
         ? proyecto.computo
         : [];
-    // Creamos un mapa para agrupar los costos por rubro
-    const rubros = new Map();
+    // Mapa para agrupar los costos por rubro.
+    const resumenPorRubro = new Map();
     items.forEach(item => {
-        // Identificamos el rubro al que pertenece el ítem
-        const rubroId = item.rubroId;
-        const rubroNombre = item.rubroNombre || "Sin rubro";
-        // Si todavía no existe el rubro, lo incorporamos
-        if (!rubros.has(rubroId)) {
-            rubros.set(rubroId, {
-                id: rubroId,
+        // Buscar el rubro original en la biblioteca.
+        const rubroBiblioteca = rubrosBiblioteca.find(
+            rubro => rubro.id === item.rubroId
+        );
+        const rubroNombre = rubroBiblioteca?.nombre ?? "Sin rubro";
+        // Incorporar el rubro si todavía no existe.
+        if (!resumenPorRubro.has(item.rubroId)) {
+            resumenPorRubro.set(item.rubroId, {
+                id: item.rubroId,
                 nombre: rubroNombre,
                 costo: 0,
                 cantidadSubitems: 0
             });
         }
-        const rubro = rubros.get(rubroId);
+        const rubro = resumenPorRubro.get(item.rubroId);
         const subitems = Array.isArray(item.subitems)
             ? item.subitems
             : [];
         subitems.forEach(subitem => {
             const cantidad = Number(subitem.cantidad) || 0;
-            const precioUnitario = Number(
-                subitem.apu?.precioUnitario
-            ) || 0;
-            if (cantidad > 0) {
-                const precioParcial = cantidad * precioUnitario;
-                rubro.costo += precioParcial;
-                rubro.cantidadSubitems++;
-                totalSubitemsComputados++;
-            }
+            if (cantidad <= 0) return;
+            // Obtener el APU actualizado desde las bibliotecas.
+            const apuActual = obtenerAPUActual(subitem.id);
+            const precioUnitario = apuActual?.precioUnitario ?? 0;
+            const precioParcial = cantidad * precioUnitario;
+            rubro.costo += precioParcial;
+            rubro.cantidadSubitems++;
+            totalSubitemsComputados++;
         });
     });
-    // Convertimos el mapa en un array
-    const resumenRubros = Array.from(rubros.values());
-    // Calculamos el costo total
+    // Convertir el mapa en un array.
+    const resumenRubros = Array.from(
+        resumenPorRubro.values()
+    );
+    // Calcular el costo total.
     resumenRubros.forEach(rubro => {
         costoTotal += rubro.costo;
     });
-    // Calculamos la incidencia de cada rubro
+    // Calcular la incidencia de cada rubro.
     resumenRubros.forEach(rubro => {
         rubro.incidencia = costoTotal > 0
             ? (rubro.costo / costoTotal) * 100
@@ -149,12 +174,15 @@ function mostrarTabla(resumen) {
         cuerpoTabla.children.length > 0;
 }
 
-// 8. INICIAR EL RESUMEN
-function iniciarResumenPresupuesto() {
+/*ACTUALIZAR*/
+export function actualizarResumenPresupuesto() {
     const proyecto = obtenerProyecto();
     if (!proyecto) return;
     const resumen = calcularResumen(proyecto);
     mostrarIndicadores(proyecto, resumen);
     mostrarTabla(resumen);
 }
-iniciarResumenPresupuesto();
+
+
+// 8. INICIAR EL RESUMEN
+actualizarResumenPresupuesto();

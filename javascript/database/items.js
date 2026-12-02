@@ -207,6 +207,46 @@ export const rubros = [
                 codigo: "14.2",
                 nombre: "Puertas de aluminio"
             },
+            {
+                id: "IT-14.3",
+                codigo: "14.3",
+                nombre: "Ventanas combinadas"
+            },
+            {
+                id: "IT-14.4",
+                codigo: "14.4",
+                nombre: "Puertas combinadas"
+            },
+            {
+                id: "IT-14.5",
+                codigo: "14.5",
+                nombre: "Ventanas de madera"
+            },
+            {
+                id: "IT-14.6",
+                codigo: "14.6",
+                nombre: "Puertas de madera"
+            },
+            {
+                id: "IT-14.7",
+                codigo: "14.7",
+                nombre: "Ventanas de aluminio negro"
+            },
+            {
+                id: "IT-14.8",
+                codigo: "14.8",
+                nombre: "Puertas de aluminio negro"
+            },
+            {
+                id: "IT-14.9",
+                codigo: "14.9",
+                nombre: "Ventanas de PVC"
+            },
+            {
+                id: "IT-14.10",
+                codigo: "14.10",
+                nombre: "Puertas de PVC"
+            },
         ]
     },
         {
@@ -218,16 +258,61 @@ export const rubros = [
                 codigo: "15.1",
                 nombre: "Globales"
             },
+            {
+                id: "IT-15.2",
+                codigo: "15.2",
+                nombre: "Cableado y cañeria"
+            },
+            {
+                id: "IT-15.3",
+                codigo: "15.3",
+                nombre: "Piezas y accesorios"
+            },
+            {
+                id: "IT-15.4",
+                codigo: "15.4",
+                nombre: "Artefactos"
+            },
+            {
+                id: "IT-15.5",
+                codigo: "15.5",
+                nombre: "Varios"
+            }
         ]
     },
         {
         id: "RUB-16",
-        nombre: "Instalacion sanitaria",
+        nombre: "Instalacion sanitaria y cloacal",
         items: [
             {
                 id: "IT-16.1",
                 codigo: "16.1",
                 nombre: "Globales"
+            },
+            {
+                id: "IT-16.2",
+                codigo: "16.2",
+                nombre: "Clocal-cañeria y uniones"
+            },
+            {
+                id: "IT-16.3",
+                codigo: "16.3",
+                nombre: "Clocal-accesorios y piezas"
+            },
+            {
+                id: "IT-16.4",
+                codigo: "16.4",
+                nombre: "Agua-cañeria y uniones"
+            },
+            {
+                id: "IT-16.5",
+                codigo: "16.5",
+                nombre: "Agua-accesorios y piezas"
+            },
+            {
+                id: "IT-16.6",
+                codigo: "16.6",
+                nombre: "Artefactos"
             },
         ]
     },
@@ -239,6 +324,26 @@ export const rubros = [
                 id: "IT-17.1",
                 codigo: "17.1",
                 nombre: "Globales"
+            },
+            {
+                id: "IT-17.2",
+                codigo: "17.2",
+                nombre: "Tramites"
+            },
+            {
+                id: "IT-17.3",
+                codigo: "17.3",
+                nombre: "Cañeria y uniones"
+            },
+            {
+                id: "IT-17.4",
+                codigo: "17.4",
+                nombre: "Artefactos"
+            },
+            {
+                id: "IT-17.5",
+                codigo: "17.5",
+                nombre: "Varios"
             },
         ]
     },

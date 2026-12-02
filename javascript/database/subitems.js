@@ -134,12 +134,10 @@ export const subitemsIniciales = [
 
         materiales: null,
         manoObra: [
-            {insumoId: "MO-004",rendimiento: 0.80}
+            {insumoId: "MO-004",rendimiento: 3}
         ],
         equipos: [
-        {insumoId: "HER-001",cantidad: 0.10},
-        {insumoId: "EQ-001",cantidad: 0.25},
-        {insumoId: "MAQ-001",cantidad: 0.05}
+        {insumoId: "EQ-005",cantidad: 0.25},
         ],
         descripcionAmpliada: "",
         observaciones: "",
@@ -221,7 +219,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 300},
             {insumoId: "MAT-003", cantidad: 0.600},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80}
@@ -246,7 +244,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
             {insumoId: "MAT-011", cantidad: 1},
             {insumoId: "MAT-038", cantidad: 1},
             {insumoId: "MAT-040", cantidad: 1},
@@ -276,7 +274,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
             {insumoId: "MAT-011", cantidad: 1},
             {insumoId: "MAT-038", cantidad: 1},
             {insumoId: "MAT-040", cantidad: 1},
@@ -305,7 +303,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
             {insumoId: "MAT-011", cantidad: 1},
             {insumoId: "MAT-038", cantidad: 1},
             {insumoId: "MAT-040", cantidad: 1},
@@ -335,7 +333,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -394,7 +392,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
             {insumoId: "MAT-011", cantidad: 1},
             {insumoId: "MAT-038", cantidad: 1},
             {insumoId: "MAT-040", cantidad: 1},
@@ -425,7 +423,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
             {insumoId: "MAT-011", cantidad: 1},
             {insumoId: "MAT-038", cantidad: 1},
             {insumoId: "MAT-040", cantidad: 1},
@@ -455,7 +453,7 @@ export const subitemsIniciales = [
         materiales: [
             {insumoId: "MAT-001", cantidad: 350},
             {insumoId: "MAT-003", cantidad: 0.500},
-            {insumoId: "MAT-007", cantidad: 0.750},
+            {insumoId: "MAT-009", cantidad: 0.750},
         ],
         manoObra: [
             {insumoId: "MO-001",rendimiento: 0.80},
@@ -1728,6 +1726,425 @@ export const subitemsIniciales = [
         descripcionAmpliada: "",
         observaciones: "",
         fuentesCalculo: ["FUE-001"],
+        estado: "borrador"
+    },
+    /*17-INSTALACION DE GAS NATURAL*/
+    {
+        id: "SUB-074",
+        codigo: "17.3.1",
+        descripcion: "Caño TF gas 20mm",
+        unidad: "ml",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-079", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .2},
+        ],
+        equipos: 
+            null,
+        descripcionAmpliada: "",
+        observaciones: "Incluye colocacion. No incluye picado de revoque ni uniones con termofusora. Eso ultimo se computo en las uniones",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-075",
+        codigo: "17.3.2",
+        descripcion: "Caño TF gas 25mm",
+        unidad: "ml",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-080", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .2},
+        ],
+        equipos: 
+            null,
+        descripcionAmpliada: "",
+        observaciones: "Incluye colocacion. No incluye picado de revoque ni uniones con termofusora. Eso ultimo se computo en las uniones",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-076",
+        codigo: "17.3.3",
+        descripcion: "Caño TF gas 32mm",
+        unidad: "ml",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-081", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .2},
+        ],
+        equipos: 
+            null,
+        descripcionAmpliada: "",
+        observaciones: "Incluye colocacion. No incluye picado de revoque ni uniones con termofusora. Eso ultimo se computo en las uniones",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-077",
+        codigo: "17.3.4",
+        descripcion: "Caño TF gas 40mm",
+        unidad: "ml",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-082", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .2},
+        ],
+        equipos: 
+            null,
+        descripcionAmpliada: "",
+        observaciones: "Incluye colocacion. No incluye picado de revoque ni uniones con termofusora. Eso ultimo se computo en las uniones",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-078",
+        codigo: "17.3.5",
+        descripcion: "Caño TF gas 40mm",
+        unidad: "m²",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-082", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .2},
+        ],
+        equipos: 
+            null,
+        descripcionAmpliada: "",
+        observaciones: "Incluye colocacion. No incluye picado de revoque ni uniones con termofusora. Eso ultimo se computo en las uniones",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-086",
+        codigo: "17.3.6",
+        descripcion: "Codo gas TF 90° 20mm",
+        unidad: "un",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-083", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .1 * 2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Incluye pieza y fusion con termofusora",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-087",
+        codigo: "17.3.7",
+        descripcion: "Codo gas TF 90° 25mm",
+        unidad: "un",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-084", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .1 * 2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Incluye pieza y fusion con termofusora",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-088",
+        codigo: "17.3.8",
+        descripcion: "Codo gas TF 90° 32mm",
+        unidad: "un",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-085", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .12 * 2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Incluye pieza y fusion con termofusora",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-089",
+        codigo: "17.3.9",
+        descripcion: "Codo gas TF 90° 40mm",
+        unidad: "un",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-086", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .12 * 2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Incluye pieza y fusion con termofusora",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-090",
+        codigo: "17.3.10",
+        descripcion: "Tee gas TF 20mm",
+        unidad: "un",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-092", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .1 * 3},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Incluye pieza y fusion con termofusora",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-091",
+        codigo: "17.3.11",
+        descripcion: "Tee gas TF 25mm",
+        unidad: "un",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-093", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .1 * 3},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Incluye pieza y fusion con termofusora",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-092",
+        codigo: "17.3.12",
+        descripcion: "Tee gas TF 32mm",
+        unidad: "un",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-094", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .12 * 3},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Incluye pieza y fusion con termofusora",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-093",
+        codigo: "17.3.13",
+        descripcion: "Tee gas TF 40mm",
+        unidad: "un",
+        itemId: "IT-17.3",
+
+        materiales: [
+            {insumoId: "MAT-095", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-004",rendimiento: .12 * 3},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Incluye pieza y fusion con termofusora",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-082",
+        codigo: "17.4.1",
+        descripcion: "Horno 1ra",
+        unidad: "m²",
+        itemId: "IT-17.4",
+        materiales: [
+            {insumoId: "MAT-073", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-103",rendimiento: .2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Deberia incluir accesorios y la union.",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-083",
+        codigo: "17.4.2",
+        descripcion: "Termotanque 80L",
+        unidad: "m²",
+        itemId: "IT-17.4",
+        materiales: [
+            {insumoId: "MAT-099", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-104",rendimiento: .2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Deberia incluir accesorios y la union.",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-084",
+        codigo: "17.4.3",
+        descripcion: "Termotanque 50L",
+        unidad: "m²",
+        itemId: "IT-17.4",
+        materiales: [
+            {insumoId: "MAT-100", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-104",rendimiento: .2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Deberia incluir accesorios y la union.",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-085",
+        codigo: "17.4.4",
+        descripcion: "Caldera Peisa Diva 24",
+        unidad: "m²",
+        itemId: "IT-17.4",
+        materiales: [
+            {insumoId: "MAT-101", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-105",rendimiento: .2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "Deberia incluir accesorios y la union.",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-094",
+        codigo: "17.5.1",
+        descripcion: "Picado y relleno de muro para cañeria de TF gas",
+        unidad: "ml",
+        itemId: "IT-17.5",
+        materiales: [
+            {insumoId: "MAT-001", cantidad: 1},
+            {insumoId: "MAT-003", cantidad: 1},
+            {insumoId: "MAT-004", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-104",rendimiento: .2 + 0.2},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "Picado y relleno de muro para colocacion de cañeria de Termofusion.",
+        observaciones: "Incluye picado, materiales para relleno, mortero 1/2:1:4. Mano de obra ambas tareas",
+        fuentesCalculo: [],
+        estado: "borrador"
+    },
+    /*21-PINTURA*/
+    {
+        id: "SUB-079",
+        codigo: "21.1",
+        descripcion: "Pintura latex muros interiores",
+        unidad: "m²",
+        itemId: "IT-21",
+
+        materiales: [
+            {insumoId: "MAT-024", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-008",rendimiento: 1},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-15.1.3", "FUE-15.2"],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-080",
+        codigo: "21.2",
+        descripcion: "Pintura latex muros exteriores",
+        unidad: "m²",
+        itemId: "IT-21",
+
+        materiales: [
+            {insumoId: "MAT-025", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-008",rendimiento: 1},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-15.1.3", "FUE-15.2"],
+        estado: "borrador"
+    },
+    {
+        id: "SUB-081",
+        codigo: "21.3",
+        descripcion: "Pintura latex cielorrasos",
+        unidad: "m²",
+        itemId: "IT-21",
+
+        materiales: [
+            {insumoId: "MAT-024", cantidad: 1},
+        ],
+        manoObra: [
+            {insumoId: "MO-008",rendimiento: 1},
+        ],
+        equipos: 
+            [],
+        descripcionAmpliada: "",
+        observaciones: "",
+        fuentesCalculo: ["FUE-15.1.4","FUE-15.2"],
         estado: "borrador"
     },
 

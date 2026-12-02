@@ -4,12 +4,15 @@ import { materiales } from "./database/materiales.js";
 import { manoObra } from "./database/manodeobra.js";
 import { equipos } from "./database/equipos.js";
 import { calcularAPU } from "./apu.js";
+import {
+    actualizarResumenPresupuesto
+} from "./resumen-presupuesto.js";
 
  // ==========================================
  // 1. CONFIGURACIÓN
  // ==========================================
 const CLAVE_PROYECTOS = "computo_presupuesto_proyectos";
-const VERSION_COMPUTO = 2;
+const VERSION_COMPUTO = 3;
 const parametrosURL = new URLSearchParams(window.location.search);
 const proyectoId = parametrosURL.get("id");
 // Elementos HTML
@@ -26,23 +29,28 @@ const itemsExpandidos = new Set();
 // ==========================================
 // 2. OBTENER Y GUARDAR PROYECTOS
 // ==========================================
+
 function obtenerProyectos() {
     return JSON.parse(
+        //Llama a computo_presupuesto_proyectos para obtener los proyectos.
         localStorage.getItem(CLAVE_PROYECTOS)
     ) || [];
 }
 function guardarProyectos(proyectos) {
+    //Guarda los proyectos en computo_preupuesto_proyectos
     localStorage.setItem(
         CLAVE_PROYECTOS,
         JSON.stringify(proyectos)
     );
 }
 function obtenerProyectoActual() {
+    //Dentro de proyectos (obtenidos previamente), busca el que tenga el mismo id.
     const proyectos = obtenerProyectos();
     return proyectos.find(
         proyecto => proyecto.id === proyectoId
     );
 }
+
 function guardarProyectoActual(proyectoActualizado) {
     const proyectos = obtenerProyectos();
     const indice = proyectos.findIndex(
@@ -51,9 +59,16 @@ function guardarProyectoActual(proyectoActualizado) {
     if (indice === -1) return;
     proyectos[indice] = proyectoActualizado;
     guardarProyectos(proyectos);
+    // Actualizar indicadores de cómputo
+    actualizarIndicadoresComputo(
+        proyectoActualizado.computo
+    );
+    // Actualizar resumen de presupuesto
+    actualizarResumenPresupuesto();
 }
 
 function formatearMoneda(valor) {
+    //formatea la moneda a dos digitos.
     return Number(valor || 0).toLocaleString("es-AR", {
         style: "currency",
         currency: "ARS",
@@ -62,81 +77,95 @@ function formatearMoneda(valor) {
     });
 }
 
-function crearSnapshotAPU(subitemProyecto) {
-    // Buscamos la ficha técnica original del subítem
+function obtenerAPUActual(subitemId) {
+    // Buscar el subítem original
     const subitemBiblioteca = subitemsIniciales.find(
-        subitem => subitem.id === subitemProyecto.id
+        subitem => subitem.id === subitemId
     );
-
     if (!subitemBiblioteca) return null;
-    // Calculamos el APU utilizando las bibliotecas actuales
-    const resultadoAPU = calcularAPU(
+    // Calcular el APU con las bibliotecas actuales
+    return calcularAPU(
         subitemBiblioteca,
         materiales,
         manoObra,
         equipos
     );
-    // Guardamos una copia de los resultados
-    return {
-        ...resultadoAPU,
-        fechaActualizacion: new Date().toISOString()
-    };
+    //Antes aca se creaba una copia. Eso era uno de los problemas
+}
+
+
+function crearSnapshotMateriales(subitemProyecto) {
+    // Buscamos la ficha técnica original
+    const subitemBiblioteca = subitemsIniciales.find(
+        subitem => subitem.id === subitemProyecto.id
+    );
+    if (!subitemBiblioteca) return [];
+    // Recuperamos los materiales asociados al subítem
+    return (subitemBiblioteca.materiales || [])
+        .map(recurso => {
+            const material = materiales.find(
+                elemento => elemento.id === recurso.insumoId
+            );
+            if (!material) return null;
+            return {
+                id: material.id,
+                codigo: material.id,
+                nombre: material.nombre,
+                unidad: material.unidad,
+                unidadComercial: material.unidadComercial,
+                equivalenciaComercial: Number(
+                    material.equivalenciaComercial
+                ),
+                precio: Number(material.precio),
+                agrupacion: material.agrupacion,
+                consumoUnitario: Number(recurso.cantidad)
+            };
+        })
+        .filter(Boolean);
 }
 
 // ==========================================
 // 3. CREAR LA ESTRUCTURA DEL CÓMPUTO
 // ==========================================
 function crearComputoInicial(proyecto) {
-    // Recuperamos las cantidades que pudieran existir
-    // en la versión anterior del cómputo.
-    const cantidadesAnteriores = new Map();
+    // Recuperar cantidades y observaciones anteriores
+    const datosAnteriores = new Map();
     if (Array.isArray(proyecto.computo)) {
         proyecto.computo.forEach(item => {
             if (!Array.isArray(item.subitems)) return;
             item.subitems.forEach(subitem => {
-                cantidadesAnteriores.set(
-                    subitem.id,
-                    subitem.cantidad
-                );
+                datosAnteriores.set(subitem.id, {
+                    cantidad: subitem.cantidad ?? null,
+                    observaciones: subitem.observaciones ?? ""
+                });
             });
         });
     }
-    // Construimos una copia de toda la biblioteca.
-    const nuevoComputo = [];
-    rubros.forEach(rubro => {
-        rubro.items.forEach(item => {
-            // Buscamos todos los subítems de este ítem.
+    // Crear la nueva estructura del cómputo
+    const nuevoComputo = rubros.flatMap(rubro => {
+        return rubro.items.map(item => {
             const subitemsDelItem = subitemsIniciales.filter(
                 subitem => subitem.itemId === item.id
             );
-            // Copiamos los datos de cada subítem.
-            const subitemsCopiados = subitemsDelItem.map(subitem => {
-                const cantidadAnterior = cantidadesAnteriores.get(subitem.id);
-                return {
-                    id: subitem.id,
-                    codigo: subitem.codigo,
-                    descripcion: subitem.descripcion,
-                    unidad: subitem.unidad,
-                    cantidad: cantidadAnterior > 0
-                        ? cantidadAnterior
-                        : null,
-                    observaciones: ""
-                };
-            });
-            nuevoComputo.push({
+            return {
                 id: item.id,
-                codigo: item.codigo,
-                nombre: item.nombre,
                 rubroId: rubro.id,
-                rubroNombre: rubro.nombre,
-                subitems: subitemsCopiados
-            });
+                subitems: subitemsDelItem.map(subitem => {
+                    const datos = datosAnteriores.get(subitem.id);
+                    return {
+                        id: subitem.id,
+                        cantidad: datos?.cantidad ?? null,
+                        observaciones: datos?.observaciones ?? ""
+                    };
+                })
+            };
         });
     });
     proyecto.computo = nuevoComputo;
     proyecto.computoVersion = VERSION_COMPUTO;
     guardarProyectoActual(proyecto);
 }
+
 // ==========================================
 // 4. PREPARAR EL CÓMPUTO DEL PROYECTO
 // ==========================================
@@ -148,33 +177,33 @@ function prepararComputo() {
         mensajeVacio.textContent = "No se encontró el proyecto.";
         return false;
     }
-    // Si el proyecto todavía no tiene la nueva estructura,
-    // la construimos utilizando la biblioteca técnica.
     if (
         proyecto.computoVersion !== VERSION_COMPUTO ||
         !Array.isArray(proyecto.computo)
     ) {
         crearComputoInicial(proyecto);
     }
-    // Comprobamos que todos los subítems tengan
-    // una propiedad para guardar observaciones.
     let huboCambios = false;
     proyecto.computo.forEach(item => {
-        item.subitems.forEach(subitem => {
-            // Verificamos las observaciones
+    if (!Array.isArray(item.subitems)) return;
+    item.subitems.forEach(subitem => {
             if (typeof subitem.observaciones !== "string") {
                 subitem.observaciones = "";
                 huboCambios = true;
             }
-            // Creamos el APU si todavía no existe
-            if (!subitem.apu) {
-                subitem.apu = crearSnapshotAPU(subitem);
+            // Eliminar datos antiguos que ya no utilizamos.
+            if ("apu" in subitem) {
+                delete subitem.apu;
+                huboCambios = true;
+            }
+            if ("materialesSnapshot" in subitem) {
+                delete subitem.materialesSnapshot;
                 huboCambios = true;
             }
         });
     });
     if (huboCambios) {
-        guardarProyectoActual(proyecto);    
+        guardarProyectoActual(proyecto);
     }
     return true;
 }
@@ -200,6 +229,52 @@ function obtenerTodosLosSubitems(proyecto) {
 }
 function tieneCantidad(subitem) {
     return Number(subitem.cantidad) > 0;
+}
+
+
+// ==========================================
+// ACTUALIZAR INDICADORES DE CÓMPUTO
+// ==========================================
+
+function actualizarIndicadoresComputo(computo) {
+    computo = computo || [];
+    // Contar ítems computados
+    const itemsComputados = computo.filter(item =>
+        (item.subitems || []).some(subitem =>
+            Number(subitem.cantidad) > 0
+        )
+    ).length;
+    // Contar subítems computados
+    const subitemsComputados = computo.reduce((total, item) => {
+        const cantidadComputados = (item.subitems || []).filter(
+            subitem => Number(subitem.cantidad) > 0
+        ).length;
+        return total + cantidadComputados;
+    }, 0);
+    // Calcular presupuesto total
+    const costoTotal = computo.reduce((total, item) => {
+        const subtotalItem = (item.subitems || []).reduce(
+            (subtotal, subitem) => {
+                const cantidad = Number(subitem.cantidad) || 0;
+                const apuActual = obtenerAPUActual(subitem.id);
+                const precioUnitario = apuActual?.precioUnitario ?? 0;
+                return subtotal + (
+                    cantidad > 0
+                        ? cantidad * precioUnitario
+                        : 0
+                );
+            },
+            0
+        );
+        return total + subtotalItem;
+    }, 0);
+    // Actualizar HTML
+    document.getElementById("total-items-computados").textContent =
+        itemsComputados;
+    document.getElementById("total-subitems-computados").textContent =
+        subitemsComputados;
+    document.getElementById("presupuesto-total").textContent =
+        formatearMoneda(costoTotal);
 }
 
 
@@ -256,7 +331,7 @@ function mostrarComputo() {
                         ${rubroExpandido ? "▼" : "▶"}
                     </span>
                     <strong>
-                        ${escaparHTML(rubro.id)} — ${escaparHTML(rubro.nombre)}
+                        ${escaparHTML(rubro.id.slice(-2))} — ${escaparHTML(rubro.nombre)}
                     </strong>
                     <span class="contador-rubro-computo">
                         ${computadosDelRubro.length} / ${subitemsDelRubro.length}
@@ -271,6 +346,10 @@ function mostrarComputo() {
         // RECORRER ÍTEMS
         // ----------------------------------
         itemsDelRubro.forEach(item => {
+            const itemBiblioteca = rubro.items.find(
+            elemento => elemento.id === item.id
+            );
+            if (!itemBiblioteca) return;
             const subitemsComputados = item.subitems.filter(
                 tieneCantidad
             );
@@ -286,7 +365,7 @@ function mostrarComputo() {
             const filaItem = document.createElement("tr");
             filaItem.className = "fila-item-computo";
             filaItem.innerHTML = `
-                <td>${escaparHTML(item.codigo)}</td>
+                <td>${escaparHTML(itemBiblioteca.codigo)}</td>
                 <td colspan="6">
                     <button
                         type="button"
@@ -298,7 +377,7 @@ function mostrarComputo() {
                             ${itemExpandido ? "▼" : "▶"}
                         </span>
                         <strong>
-                            ${escaparHTML(item.nombre)}
+                            ${escaparHTML(itemBiblioteca.nombre)}
                         </strong>
                         <span class="contador-item-computo">
                             ${subitemsComputados.length} computados
@@ -313,13 +392,22 @@ function mostrarComputo() {
             // RECORRER SUBÍTEMS
             // ----------------------------------
             item.subitems.forEach(subitem => {
+                // Buscar el subítem original en la biblioteca
+                const subitemBiblioteca = subitemsIniciales.find(
+                    elemento => elemento.id === subitem.id
+                );
+                if (!subitemBiblioteca) return;
+                // Aplicar filtro de subítems computados
                 if (
                     mostrarSoloComputados &&
                     !tieneCantidad(subitem)
                 ) {
                     return;
                 }
-                const precioUnitario = subitem.apu?.precioUnitario ?? 0;
+                //Antigua variable de precioUnitario. Buscaba en 
+                //const precioUnitario = subitem.apu?.precioUnitario ?? 0;
+                const apuActual = obtenerAPUActual(subitemBiblioteca.id);
+                const precioUnitario = apuActual?.precioUnitario ?? 0;
                 const precioParcial = tieneCantidad(subitem)
                     ? Number(subitem.cantidad) * precioUnitario
                     : 0;
@@ -333,7 +421,7 @@ function mostrarComputo() {
                             href="${escaparHTML(enlaceFicha)}"
                             class="enlace-subitem-computo"
                         >
-                            ${escaparHTML(subitem.codigo)}
+                            ${escaparHTML(subitemBiblioteca.codigo)}
                         </a>
                     </td>
                     <td class="descripcion-subitem">
@@ -341,11 +429,11 @@ function mostrarComputo() {
                             href="${escaparHTML(enlaceFicha)}"
                             class="enlace-subitem-computo"
                         >
-                            ${escaparHTML(subitem.descripcion)}
+                            ${escaparHTML(subitemBiblioteca.descripcion)}
                         </a>
                     </td>
                     <td class="unidad-subitem">
-                        ${escaparHTML(subitem.unidad)}
+                        ${escaparHTML(subitemBiblioteca.unidad)}
                     </td>
                     <td class="celda-cantidad-computo">
                         <input
@@ -357,7 +445,7 @@ function mostrarComputo() {
                             value="${subitem.cantidad ?? ""}"
                             data-item-id="${escaparHTML(item.id)}"
                             data-subitem-id="${escaparHTML(subitem.id)}"
-                            aria-label="Cantidad de ${escaparHTML(subitem.descripcion)}"
+                            aria-label="Cantidad de ${escaparHTML(subitemBiblioteca.descripcion)}"
                         >
                     </td>
                     <td class="celda-precio-unitario">
@@ -374,7 +462,7 @@ function mostrarComputo() {
                             value="${escaparHTML(subitem.observaciones ?? "")}"
                             data-item-id="${escaparHTML(item.id)}"
                             data-subitem-id="${escaparHTML(subitem.id)}"
-                            aria-label="Observaciones de ${escaparHTML(subitem.descripcion)}"
+                            aria-label="Observaciones de ${escaparHTML(subitemBiblioteca.descripcion)}"
                         >
                     </td>
                 `;
@@ -485,8 +573,11 @@ function modificarCantidad(evento) {
     subitem.cantidad = nuevaCantidad;
     guardarProyectoActual(proyecto);
     // Actualizamos la tabla y los indicadores.
-    // Los estados de expansión se conservan.
     mostrarComputo();
+    // Avisamos a los demás módulos que cambió el cómputo.
+    window.dispatchEvent(
+        new CustomEvent("computo:actualizado")
+    );
 }
 
 
